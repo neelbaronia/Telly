@@ -12,27 +12,30 @@
 <main>
 <div class="intro">
 <div><h1>One remote for your TVs.</h1>
-<p class="lead">Use your iPhone to switch rooms, change the volume and pick up where you left off.</p>
-<a class="cta" href="https://github.com/neelbaronia/Telly/archive/refs/heads/main.zip">Download Xcode source</a>
-<p class="note">Beta · Requires a Mac with Xcode and an iPhone with iOS 16 or later. <a href="https://github.com/neelbaronia/Telly#install">Build instructions</a></p></div>
+<p class="lead">Connect your iPhone and TV to the same Wi-Fi network, then tap <strong>Connect your TV</strong> in Telly.</p>
+<a class="cta" href="#pair">How to pair</a>
+<p class="note">Need a hand? <a href="#help">Get help on GitHub</a></p></div>
 <img src="remote.png" alt="Telly on iPhone with a swipe pad, volume and channel rockers and a yellow play/pause button" width="393" height="852">
 </div>
-<h2>Using the touchpad</h2>
-<p>Swipe in any direction to move one step, then tap the middle to select. Tap an arrow for a single move or hold it to keep going. The yellow playback key is split into Play and Pause on TVs that require separate commands.</p>
-<h2>How to pair</h2>
+<h2 id="pair">How to pair</h2>
 <ol>
 <li>Turn on the TV and connect your iPhone to the same trusted home network.</li>
 <li>Tap <strong>Connect your TV → Find nearby TVs</strong> and allow Local Network access. You can also enter the local IP address from your TV’s network settings.</li>
 <li>Pick the TV system. Enter the on-screen code for Google TV, Apple TV or VIZIO. On Samsung or LG, approve the request on the TV. To switch later, tap the TV bar.</li>
 </ol>
+<p>To try the controls without pairing, tap the information button at the top of the remote and choose <strong>Try without a TV</strong>. Tap the Demo TV bar to exit.</p>
+<h2>Using the touchpad</h2>
+<p>Swipe in any direction to move one step, then tap the middle to select. Tap an arrow for a single move or hold it to keep going. The yellow playback key is split into Play and Pause on TVs that require separate commands.</p>
 <h2>Does my TV work?</h2>
 <p>Choose Google TV for Android TV models, including compatible Sony, TCL and Hisense sets. Other options include Apple TV boxes, Samsung Tizen, LG webOS and VIZIO SmartCast. Under Other TVs you’ll find older Sony IP, Philips jointSPACE v1 and Panasonic VIERA controls. <a href="https://github.com/neelbaronia/Telly#which-tvs-work">Check model requirements and testing status</a>.</p>
 <h2>I can’t find my TV</h2>
 <p>Check Settings → Privacy &amp; Security → Local Network on your iPhone. Guest Wi-Fi may isolate devices. Select the TV system manually if your TV doesn’t advertise its remote. If you see an Apple TV but cannot connect after it restarts, run Find nearby TVs again to refresh its port.</p>
 <h2>Some buttons don’t work</h2>
 <p>Button support depends on the TV, receiver and active app. Wake from standby requires a TV that keeps its network connection active. Some models require the physical power button.</p>
-<h2>Get help</h2>
-<p><a href="https://github.com/neelbaronia/Telly/issues/new">Open a support issue</a> with your TV model, software version and the step that failed. Issues are public. Leave out PINs, credentials, addresses and serial numbers.</p>
+<h2 id="help">Get help on GitHub</h2>
+<p><a href="https://github.com/neelbaronia/Telly/issues">Browse existing issues</a> or sign in to GitHub to <a href="https://github.com/neelbaronia/Telly/issues/new">open a support issue</a>. Include your TV model, software version and the step that failed. Issues are public. Leave out PINs, credentials, addresses and serial numbers.</p>
+<h2>Build from source</h2>
+<p>Developers can <a href="https://github.com/neelbaronia/Telly/archive/refs/heads/main.zip">download the source</a> and follow the <a href="https://github.com/neelbaronia/Telly#install">build instructions</a>. Building from source requires a Mac with Xcode.</p>
 </main>
 <footer><span>Independent software for iPhone.</span><a href="privacy.html">Privacy policy</a></footer>
 </body>
