@@ -1,0 +1,2 @@
+PRODUCT_BUNDLE_IDENTIFIER = com.example.telly
+#include? "Local.xcconfig"

@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Telly</title>
+<style>:root{color-scheme:dark;--ink:#f5f5f7;--soft:#b5b8c1;--bg:#101216;--hot:#ff7147;--edge:#393d44;--hi:#373a41;--lo:#262930;--safeTop:env(safe-area-inset-top,0px);--safeBottom:env(safe-area-inset-bottom,0px);--usable:calc(100vh - var(--safeTop) - var(--safeBottom));font:16px -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+@supports(height:100dvh){:root{--usable:calc(100dvh - var(--safeTop) - var(--safeBottom))}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:radial-gradient(ellipse at 50% 22%,#1c1f25 0%,#121419 51%,#0f1014 100%)}
+main{padding:clamp(8px,1.8vh,18px) clamp(18px,6.4vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:10px;max-width:448px;min-height:min(900px,var(--usable));margin:0 auto}
+body{padding:var(--safeTop) 0 var(--safeBottom);min-height:100vh}
+button,input,summary{font:inherit;outline-offset:3px;outline-color:var(--hot)}
+button{background:none;border:0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:inherit;min-height:44px;min-width:44px;touch-action:manipulation;transition:transform .1s,filter .13s;-webkit-user-select:none;user-select:none}
+button:disabled{opacity:.55}
+button:active,button.pressed{transform:scale(.96);filter:brightness(1.35)}
+svg{width:24px;height:24px;display:block;flex-shrink:0}
+header,.bar,.row{display:flex;align-items:center;justify-content:space-between}
+h1,h2,p{margin:0}
+h1{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-1.3px;font-size:29px}
+#logo svg{width:34px;height:34px;border-radius:10px}
+.power,.close{border-radius:50%;background:#292c32;width:48px;height:48px;border:1px solid #3a3d45}
+.power{color:#ff7951;background:#332320;border-color:#5c3930}
+.power svg{width:25px;height:25px;stroke-width:2.25}
+#device{padding:11px 16px;gap:14px;border-radius:20px;text-align:left;background:linear-gradient(112deg,#30333a,#26282e);border:1px solid #41434a;box-shadow:0 4px 8px #0002;min-height:62px}
+.deviceGlyph{color:var(--hot)}
+.deviceGlyph svg{width:28px;height:28px}
+.identity{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#name{font-weight:610;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{color:var(--soft);font-size:13px}
+#status[data-live=yes]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#78dca5;margin:0 6px 1px 0}
+.caret svg{color:var(--soft);width:19px}
+.pad{width:clamp(205px,min(68vw,calc(var(--usable) * .352)),298px);aspect-ratio:1;flex:none;border-radius:50%;align-self:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle,#1c1e24 30%,transparent 32%),linear-gradient(165deg,#43464e 3%,#2d3038 43%,#23262b 88%);box-shadow:0 0 0 4px #0e0f13,0 0 0 5px #ffffff0b,0 13px 20px #0006,inset 0 1px 1px #ffffff45,inset 0 -3px 5px #07080b9c;margin:6px auto}
+.pad:before{content:"";border:1px solid #ffffff0d;inset:5px;position:absolute;border-radius:50%;pointer-events:none}
+.pad button{position:absolute;touch-action:none;width:100%;height:100%;inset:0;min-height:0;border-radius:50%}
+.pad button:active,.pad button.pressed{background-color:#ffffff0e;transform:none}
+.pad svg{width:12%;height:12%;stroke-width:2.4;position:absolute}
+.pad [data-key=Up]{clip-path:polygon(0 0,100% 0,50% 50%)}
+.pad [data-key=Down]{clip-path:polygon(0 100%,100% 100%,50% 50%)}
+.pad [data-key=Left]{clip-path:polygon(0 0,0 100%,50% 50%)}
+.pad [data-key=Right]{clip-path:polygon(100% 0,100% 100%,50% 50%)}
+.pad [data-key=Up] svg{top:9.5%}
+.pad [data-key=Down] svg{bottom:9.5%}
+.pad [data-key=Left] svg{left:9.5%}
+.pad [data-key=Right] svg{right:9.5%}
+.pad button[data-key=Confirm]{inset:31%;height:38%;width:38%;background:linear-gradient(155deg,#ff8c60,#ff633a);font-weight:700;color:#241a17;font-size:22px;letter-spacing:-.5px;box-shadow:inset 0 2px 3px #ffffff59,inset 0 -3px 5px #be3e1a66,0 0 0 5px #191a1f,0 0 0 6px #ffffff14,0 6px 12px #0009}
+.pad button[data-key=Confirm]:active{transform:scale(.96)}
+.row{gap:clamp(10px,3.3vw,18px);align-items:stretch}
+.row>*{flex:1}
+.shortcuts button,.rocker,.center button,.playback,.digits button{background:linear-gradient(160deg,var(--hi),var(--lo) 80%);border-radius:24px;border:1px solid #3b3d44;box-shadow:inset 0 1px 0 #ffffff10,0 3px 0 #08090c,0 4px 7px #08090c77}
+.shortcuts button{flex-direction:column;font-size:12px;gap:4px;font-weight:530;border-radius:19px;height:clamp(55px,calc(var(--usable) * .081),70px)}
+.shortcuts svg{height:23px;width:23px}
+.lower{height:clamp(128px,calc(var(--usable) * .19),170px)}
+.rocker,.center{display:flex;flex-direction:column;text-align:center;justify-content:center}
+.rocker{border-radius:32px}
+.rocker span{color:#c1c4cf;letter-spacing:1.6px;text-transform:uppercase;font-size:12px;font-weight:650;pointer-events:none}
+.rocker button{border-radius:32px;flex:1;touch-action:none}
+.rocker button:active,.rocker button.pressed{background:#ffffff0e}
+.rocker svg{width:27px;height:27px;stroke-width:2.25}
+.center{gap:12px}
+.center button{flex:1;border-radius:20px}
+#more{font-size:19px;font-weight:600;letter-spacing:1.6px}
+.playback{border-radius:30px;display:flex;align-items:stretch;height:clamp(48px,calc(var(--usable) * .074),64px);background:linear-gradient(#272930,#23252b)}
+.playback button{flex:1;border-radius:25px}
+.playback button:active{background:#ffffff1a}
+dialog{position:fixed;inset:auto 0 0 0;margin:auto auto 0;border-radius:28px 28px 0 0;padding:22px 24px max(24px,var(--safeBottom));color:var(--ink);background:#1d2025;border:1px solid #3b3e47;width:min(100%,470px);max-width:100%;max-height:calc(100% - var(--safeTop) - 8px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -10px 48px #0005}
+dialog::backdrop{background:#05060acc}
+.bar{margin-bottom:12px;gap:10px}
+h2{font-size:24px;letter-spacing:-.6px}
+.close{height:44px;width:44px;flex:none}
+.close svg{width:20px}
+p{font-size:15px;color:#d0d1d8;line-height:1.42;margin-bottom:14px}
+label{display:block;margin:14px 0 7px;font-size:14px;font-weight:600}
+input{font-size:18px;letter-spacing:.3px;padding:14px 16px;background:#0f1116;border:1px solid #454954;color:var(--ink);border-radius:13px;width:100%;user-select:text;-webkit-user-select:text}
+input:focus{outline:2px solid var(--hot)}
+summary{cursor:pointer;line-height:1.35;font-size:14px;font-weight:550;color:#f4f4f6;padding:12px 0}
+details p,.small{font-size:13px;color:var(--soft);margin:0 0 10px}
+.small{margin:8px 0 2px}
+.systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 10px}
+.systems button{display:flex;flex-direction:column;gap:3px;border:1px solid #41444c;border-radius:14px;background:#292c32;font-size:clamp(13px,3.6vw,16px);font-weight:630;min-height:60px}
+.systems small{font-size:11px;font-weight:480;color:#b5b8c1}
+.systems [aria-pressed=true]{border-color:var(--hot);background:#3a2925;color:#ff936f}
+.systems [aria-pressed=true] small{color:#ffd1bd}
+#legacy{width:100%;font:inherit;padding:12px;border:1px solid #555961;border-radius:13px;background:#292c32;color:var(--ink)}
+#find{margin:0 0 4px;gap:8px;background:#353841}
+#find svg{width:19px;height:19px;color:var(--hot)}
+#ipHelp summary{color:var(--soft);font-size:13px}
+#guideText{min-height:2.75em;margin:0;line-height:1.38}
+#pairButton{margin-top:6px}
+#licenseText{max-height:48vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--soft)}
+#saved{padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid #ffffff18}
+#savedDetails{margin-bottom:0;font-weight:600;overflow-wrap:anywhere}
+#savedTVs button,#candidates button{width:100%;font-size:14px;color:#ffac8c;justify-content:flex-start;text-align:left;border-bottom:1px solid #ffffff13;gap:8px}
+#savedTVs span,#candidates span{color:var(--soft);font-size:12px;white-space:nowrap;flex:none;margin-left:auto}
+#pair .small{font-size:13px}
+#cancelPair{margin-top:0}
+.primary,.secondary,.link{width:100%;border-radius:16px;margin-top:12px;min-height:50px;font-weight:650;color:#151519;background:var(--hot)}
+.secondary{background:#353841;color:white}
+.link{background:none;min-height:44px;color:#ffa387;font-size:14px;margin-top:4px}
+.danger,#error{color:#ff957c}
+#error{margin:14px 0 0}
+#tvCode,#pin{font:600 28px ui-monospace,monospace;text-align:center;letter-spacing:.38em;padding-left:1em}
+#toast{position:fixed;z-index:10;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--safeBottom));width:max-content;max-width:min(370px,92vw);font-size:14px;line-height:1.35;box-shadow:0 5px 30px #0008;border-radius:16px;background:#fff3e7;color:#261e1b;padding:13px 18px}
+.digits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:20px 0}
+.digits button{border-radius:16px;height:clamp(49px,8vh,70px);font-size:20px;font-weight:600}
+.digits button:nth-last-child(-n+3){font-size:14px}
+#candidates button{width:100%;font-size:14px;overflow-wrap:anywhere;color:#ffac8c}
+#candidates p{margin:8px auto;font-size:14px}
+@media(max-height:675px){main{gap:9px;padding-block:8px}.power{width:44px;height:44px}#device{min-height:52px;padding-block:7px}.pad{width:min(57vw,calc(var(--usable) * .335));min-width:160px}.lower{height:117px}.playback{height:45px}.shortcuts button{height:50px;gap:2px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(max-height:600px){main{gap:6px}.pad{width:160px}.rocker span{font-size:11px}.pad button[data-key=Confirm]{font-size:18px}}
+#about{margin-left:auto;margin-right:10px;color:#c0c4cc}
+#about svg{width:22px;height:22px}
+#device.demo{border-color:#b96548;background:linear-gradient(110deg,#382c29,#28282b)}
+#device.demo .caret svg{transform:rotate(180deg)}
+#info .secondary{margin:0 0 12px}
+#info details{border-top:1px solid #ffffff1c}
+#demo{margin-bottom:4px}
+#numTitle{font-size:21px}</style>
+</head>
+<body>
+<main>
+  <header><h1><span id="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#ff7147"/>
+  <g stroke="#18181a" stroke-width="56" stroke-linecap="round" fill="none"><path d="M375 194L510 332L650 194M330 747L300 819M694 747L724 819"/></g>
+  <rect x="134" y="281" rx="154" width="756" height="508" fill="#18181a"/>
+  <path fill="none" stroke="#fff6e9" stroke-width="58" stroke-linecap="round" d="M372 457v62M652 457v62"/>
+  <path fill="none" stroke="#fff6e9" stroke-width="46" stroke-linecap="round" d="M436 601Q512 676 588 601"/>
+</svg></span>Telly</h1>
+    <button id="about" aria-label="Help and privacy" aria-haspopup="dialog" data-icon="info"></button>
+    <button class="power" aria-label="Power" data-key="Power" data-icon="power"></button>
+  </header>
+  <button id="device" aria-haspopup="dialog">
+    <span class="deviceGlyph" data-icon="tv"></span>
+    <span class="identity"><strong id="name">Connect your TV</strong><span id="status" aria-live="polite">Choose a TV on your Wi-Fi</span></span>
+    <span class="caret" data-icon="right"></span>
+  </button>
+  <div class="pad" role="group" aria-label="Navigation">
+    <button aria-label="Up" data-key="Up" data-icon="up"></button>
+    <button aria-label="Left" data-key="Left" data-icon="left"></button>
+    <button aria-label="Right" data-key="Right" data-icon="right"></button>
+    <button aria-label="Down" data-key="Down" data-icon="down"></button>
+    <button aria-label="OK" data-key="Confirm">OK</button>
+  </div>
+  <div class="row shortcuts">
+    <button data-key="Return" data-icon="back">Back</button>
+    <button data-key="Home" data-icon="home">Home</button>
+    <button data-key="Input" data-icon="input">Input</button>
+    <button data-key="ControlCenter" data-icon="control" aria-label="Control Center" hidden>Control</button>
+  </div>
+  <div class="row lower">
+    <div class="rocker"><button aria-label="Volume up" data-key="VolumeUp" data-icon="plus"></button><span>Vol</span><button aria-label="Volume down" data-key="VolumeDown" data-icon="minus"></button></div>
+    <div class="center">
+      <button aria-label="Mute" data-key="Mute" data-icon="mute"></button>
+      <button aria-label="Play or pause" data-key="PlayPause" data-icon="toggle" hidden></button>
+      <button aria-label="Guide" data-key="Guide" data-icon="guide" hidden></button>
+      <button id="more" aria-label="Number pad and more" aria-haspopup="dialog">123</button>
+    </div>
+    <div class="rocker"><button aria-label="Channel up" data-key="ChannelUp" data-icon="up"></button><span>Ch</span><button aria-label="Channel down" data-key="ChannelDown" data-icon="down"></button></div>
+  </div>
+  <div class="playback" role="group" aria-label="Playback">
+    <button aria-label="Rewind" data-key="Rewind" data-icon="rewind"></button>
+    <button aria-label="Play" data-key="Play" data-icon="play"></button>
+    <button aria-label="Pause" data-key="Pause" data-icon="pause"></button>
+    <button aria-label="Fast forward" data-key="Forward" data-icon="forward"></button>
+  </div>
+</main>
+<dialog id="pair" aria-labelledby="title">
+  <div class="bar"><h2 id="title">Connect your TV</h2><button aria-label="Close" class="close" data-icon="close"></button></div>
+  <div id="saved" hidden>
+    <p id="savedDetails"></p>
+    <div id="savedTVs"></div>
+    <button id="reconnect" class="secondary">Check connection</button>
+    <button id="forget" class="link danger">Forget this TV</button>
+  </div>
+  <form id="pairForm">
+    <div id="setup">
+      <p>Turn on your TV and join the same Wi-Fi.</p>
+      <div id="discovery" hidden>
+        <button type="button" class="secondary" id="find" data-icon="tv"><span id="findLabel">Find nearby TVs</span></button>
+        <div id="candidates"></div>
+      </div>
+      <div class="systems" role="group" aria-label="TV system">
+        <button type="button" data-tv="google">Google TV<small>Android TV</small></button>
+        <button type="button" data-tv="apple">Apple TV<small>tvOS</small></button>
+        <button type="button" data-tv="samsung">Samsung<small>Tizen</small></button>
+        <button type="button" data-tv="lg">LG<small>webOS</small></button>
+        <button type="button" data-tv="vizio">VIZIO<small>SmartCast</small></button>
+        <button type="button" data-tv="legacy">Other TVs<small>Legacy</small></button>
+      </div>
+      <select id="legacy" aria-label="Legacy remote type" hidden>
+        <option value="request">Sony BRAVIA · PIN</option>
+        <option value="key">Sony BRAVIA · Pre-shared key</option>
+        <option value="philips">Philips · jointSPACE v1</option>
+        <option value="panasonic">Panasonic · VIERA</option>
+      </select>
+      <p class="small" id="guideText" aria-live="polite"></p>
+      <label for="ip" id="ipLabel">TV IP address</label>
+      <input id="ip" placeholder="192.168.1.24" maxlength="15" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">
+      <details id="ipHelp"><summary>Where do I find the address?</summary>
+        <p>Look in your TV’s network settings or your router’s device list. For Apple TV, try Settings → Network or use Find nearby TVs for the current port.</p>
+        <div id="portBox" hidden><label for="port">Apple TV Companion port</label>
+          <input id="port" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="49153">
+        </div>
+      </details>
+      <div id="keyStep" hidden>
+        <label for="key">TV pre-shared key</label>
+        <input id="key" type="password" autocomplete="off" maxlength="128" placeholder="Key set on the TV">
+        <p class="small">Use the key in the TV’s IP control settings. Keep your Wi-Fi password private.</p>
+      </div>
+    </div>
+    <div id="codeStep" hidden>
+      <p>Enter the six characters shown on your TV. Use the letters A–F and numbers 0–9.</p>
+      <label for="tvCode">Google TV code</label>
+      <input id="tvCode" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="••••••">
+      <button type="button" id="retryGoogle" class="link">Return to setup</button>
+    </div>
+    <div id="pinStep" hidden>
+      <p id="pinHelp">Enter the four digits shown on the TV.</p>
+      <label for="pin">TV PIN</label>
+      <input id="pin" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="••••" maxlength="4">
+      <button type="button" id="restart" class="link">No PIN? Return to setup</button>
+    </div>
+    <button class="primary" type="submit" id="pairButton">Request Google TV code</button>
+    <button class="link" type="button" id="cancelPair" hidden>Cancel pairing</button>
+  </form>
+  <p role="alert" id="error" hidden></p>
+  <button class="link" id="demo">Try without a TV</button>
+  <details id="help"><summary>Pairing and power help</summary>
+    <p>Choose the software on the TV. Some Sony, TCL, Philips and Hisense TVs run Google TV or Android TV. A Cast listing alone doesn’t guarantee remote support.</p>
+    <p>For Sony IP control, look under Network → Home network setup → IP control. If the Sony PIN disappears, try Google TV.</p>
+    <p>LG and Samsung usually require approval on the TV. Some TVs need network standby enabled to wake. Others can only turn off.</p>
+    <p>Roku OS, Fire TV and VIDAA aren’t supported.</p>
+  </details>
+  <p class="small">Use trusted Wi-Fi. Pairings stay in Keychain. Legacy controls use unencrypted HTTP.</p>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="bar"><h2 id="infoTitle">About Telly</h2><button aria-label="Close help" class="close" data-icon="close"></button></div>
+  <p>One remote for compatible TVs on your Wi-Fi. No account, ads or cloud service.</p>
+  <button class="secondary" id="tryDemo">Try without a TV</button>
+  <details>
+    <summary>Using the remote</summary>
+    <p>Tap the TV bar to pair, switch TVs, reconnect or forget the current TV. Hold an arrow, volume or channel button to repeat. Tap 123 for the keypad. On Apple TV, use Control for Control Center and the playback buttons to skip ten seconds. Some keys depend on the TV and app.</p>
+    <p>Power from standby requires network access while the TV sleeps. Some TVs need Remote Start enabled or a press of the physical power button.</p>
+    <p>In the demo, the TV bar displays simulated changes. Tap it to leave the demo. Your pairing stays saved.</p>
+  </details>
+  <details id="privacy">
+    <summary>Privacy policy</summary>
+    <p>Telly sends no personal information to the developer and uses no ads, tracking or analytics. You can try the remote without an account or local network access.</p>
+    <p>When you choose discovery, Telly looks for devices that advertise TV services on your network. Nearby names and addresses are used only for selection. The iPhone sends pairing credentials, status requests and button commands to the local address you choose. Your TV may receive a generated client ID and device name. Legacy Sony, Philips and Panasonic controls use unencrypted HTTP. Only connect to a TV you trust on a private network.</p>
+    <p>Keychain stores each TV’s address, model and the credentials or device identifiers used to reconnect. Google TV uses a device-only identity and remembers the TV’s public key fingerprint. Telly does not save pairing codes or a history of button presses. The record can persist after uninstalling.</p>
+    <p>Tap the TV bar, then Forget this TV and Confirm forget to delete the local record. Remove Telly from the TV’s registered devices to revoke access there. You can disable Local Network in iPhone Settings. Your TV and its apps have their own privacy policies.</p>
+    <p>For support, visit github.com/neelbaronia/Telly. Never post a code, key or network address.</p>
+  </details>
+  <details id="credits"><summary>Third-party licenses</summary><pre id="licenseText"></pre></details>
+</dialog>
+<dialog id="keypad" aria-labelledby="numTitle">
+  <div class="bar"><h2 id="numTitle">Keypad</h2><button aria-label="Close keypad" class="close" data-icon="close"></button></div>
+  <div class="digits">
+    <button data-key="Num1">1</button><button data-key="Num2">2</button><button data-key="Num3">3</button>
+    <button data-key="Num4">4</button><button data-key="Num5">5</button><button data-key="Num6">6</button>
+    <button data-key="Num7">7</button><button data-key="Num8">8</button><button data-key="Num9">9</button>
+    <button data-key="Exit" hidden>Exit</button><button data-key="Dot" aria-label="Decimal point">.</button><button data-key="Num0">0</button><button data-key="Confirm">OK</button>
+    <button data-key="Display" hidden>Info</button><button data-key="Guide">Guide</button><button data-key="Menu">Menu</button><button data-key="Subtitle">Captions</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script></script>
+<script>// Sony ScalarWebAPI registration and IRCC over HTTP. These are wire values,
+// not an IR transmitter; getRemoteControllerInfo takes precedence when present.
+'use strict';
+const fallback = {
+  Up:'AAAAAQAAAAEAAAB0Aw==', Down:'AAAAAQAAAAEAAAB1Aw==',
+  Right:'AAAAAQAAAAEAAAAzAw==', Left:'AAAAAQAAAAEAAAA0Aw==',
+  Confirm:'AAAAAQAAAAEAAABlAw==', Return:'AAAAAgAAAJcAAAAjAw==',
+  Home:'AAAAAQAAAAEAAABgAw==', Input:'AAAAAQAAAAEAAAAlAw==',
+  VolumeUp:'AAAAAQAAAAEAAAASAw==', VolumeDown:'AAAAAQAAAAEAAAATAw==',
+  ChannelUp:'AAAAAQAAAAEAAAAQAw==', ChannelDown:'AAAAAQAAAAEAAAARAw==',
+  Mute:'AAAAAQAAAAEAAAAUAw==', Power:'AAAAAQAAAAEAAAAVAw==',
+  Play:'AAAAAgAAAJcAAAAaAw==', Pause:'AAAAAgAAAJcAAAAZAw==',
+  Forward:'AAAAAgAAAJcAAAAcAw==', Rewind:'AAAAAgAAAJcAAAAbAw==',
+  Guide:'AAAAAgAAAKQAAABbAw==', Menu:'AAAAAgAAAMQAAABLAw==',
+  Exit:'AAAAAQAAAAEAAABjAw==', Dot:'AAAAAgAAAJcAAAAdAw==',
+  Subtitle:'AAAAAgAAAJcAAAAoAw=='
+};
+'JABCDEFGHI'.split('').forEach((letter,i)=>{fallback['Num'+i]='AAAAAQAAAAEAAAA'+letter+'Aw==';});
+const aliases = {
+  Power:['TvPower','Power','PowerToggle'], Confirm:['Confirm','Enter','DpadCenter'],
+  Menu:['ActionMenu','Options','Menu'], Guide:['EPG','Guide','GGuide'],
+  Input:['Input','TvInput','InputSelect'], Return:['Return','Back'],
+  Forward:['Forward','FastForward'], Dot:['DOT','Dot'], Subtitle:['SubTitle','Subtitle']
+};
+function validHost(host){
+  if(typeof host!=='string'||host.length>15||host.trim()!==host)return false;
+  const octets=host.split('.');
+  if(octets.length!==4||!octets.every(x=>/^(0|[1-9][0-9]{0,2})$/.test(x)&&Number(x)<=255))return false;
+  const [a,b]=octets.map(Number);
+  return a===10 || (a===172&&b>=16&&b<=31) || (a===192&&b===168);
+}
+function problem(type,message){return Object.assign(new Error(message),{type});}
+function authHeaders(session){
+  if(session.psk&&/^[ -~]{1,128}$/.test(session.psk))return {'X-Auth-PSK':session.psk};
+  if(session.cookie&&/^[\w.-]+=[^\s;,\r\n]+$/.test(session.cookie))return {Cookie:session.cookie};
+  throw problem('auth','Pair with the TV again to renew access.');
+}
+function ensureAccepted(response, data){
+  const {status}=response;
+  const err=data?.error;
+  if([401,403].includes(status)||[401,403].includes(Number(err?.[0]))||
+      /unauthori|forbidden|authentication/i.test(String(err?.[1]||''))){
+    throw problem('auth','The TV rejected access. Check the code or key, then try again.');
+  }
+  if(status===404||status===405)throw problem('unsupported','The TV does not offer that control. Check your TV’s IP control settings.');
+  if(status<200||status>=300||err){
+    if(/power.on|standby/i.test(String(err?.[1]||'')))throw problem('standby','Turn on your TV using its physical button, then try again.');
+    throw problem('protocol','The TV could not perform this command. Try another button or check IP control.');
+  }
+}
+function remoteCode(value){return typeof value==='string'&&/^[A-Za-z0-9+/]{2,94}={0,2}$/.test(value);}
+class Sony {
+  constructor(send){this.send=send;this.paths=new Map();}
+  async request(host,path,headers,body){
+    if(!validHost(host))throw problem('address','Enter the TV’s local IPv4 address, like 192.168.1.24.');
+    try{
+      const r=await this.send({op:'request',host,path,headers,body});
+      if(!Number.isInteger(r?.status)||r.status<100)throw new Error();
+      return r;
+    }catch{
+      throw problem('network','No response. Turn the TV on, check its IP address and Wi-Fi, and allow Local Network access.');
+    }
+  }
+  async json(host,path,method,params,headers){
+    const res=await this.request(host,path,{'Content-Type':'application/json',...headers},
+      JSON.stringify({method,params,id:1,version:'1.0'}));
+    let data;
+    try{data=JSON.parse(res.body);}catch{}
+    ensureAccepted(res,data);
+    if(!data||!Array.isArray(data.result))throw problem('unsupported','No Sony control response. Check the address and enable IP control on the TV.');
+    return {result:data.result,cookie:res.cookie};
+  }
+  async pair(host,id,pin){
+    const first=pin==null;
+    if(!first&&!/^\d{4}$/.test(pin))throw problem('pin','Enter the four digits displayed on your TV.');
+    const params=[{clientid:id,nickname:'Telly iPhone',level:'private'},[{value:'yes',function:'WOL'}]];
+    // A registration request without credentials asks the TV for a PIN.
+    // Sending a placeholder may immediately cancel the on-screen challenge.
+    let response;
+    try{
+      response=await this.json(host,'/sony/accessControl','actRegister',params,
+        first?{}:{Authorization:'Basic '+btoa(':'+pin)});
+    }catch(e){
+      if(first&&e.type==='auth')return null;
+      throw e;
+    }
+    const raw=String(response.cookie||'');
+    const match=raw.match(/(?:^|,\s*)(auth=[^;,\s]+)/i);
+    const cookie=match?.[1]||raw.split(';')[0].trim();
+    if(!/^[\w.-]+=[^\s;,\r\n]+$/.test(cookie)){
+      throw problem('cookie','No pairing token received. Try requesting another PIN or use a pre-shared key.');
+    }
+    return {host,cookie};
+  }
+  async withKey(host,psk){
+    if(typeof psk!=='string'||!psk.trim()||!/^[ -~]{1,128}$/.test(psk))
+      throw problem('key','Enter the pre-shared key from the TV’s IP control settings.');
+    const session={host,psk};
+    await this.system(session,'getSystemInformation');
+    return session;
+  }
+  async system(session,method){
+    const response=await this.json(session.host,'/sony/system',method,[],authHeaders(session));
+    return response.result;
+  }
+  async inspect(session){
+    const result=await this.system(session,'getSystemInformation');
+    const model=String(result[0]?.model||'Sony BRAVIA').slice(0,50);
+    const codes={};
+    try{
+      const names=await this.system(session,'getRemoteControllerInfo');
+      if(Array.isArray(names[1])){
+        for(const item of names[1]){
+          if(typeof item?.name==='string'&&/^[a-zA-Z0-9]{1,50}$/.test(item.name)&&remoteCode(item.value))
+            codes[item.name]=item.value;
+        }
+      }
+    }catch(e){
+      if(!['protocol','unsupported','standby'].includes(e.type))throw e;
+    }
+    return {model,codes};
+  }
+  async press(session,key,codes={}){
+    if(!Object.hasOwnProperty.call(fallback,key))throw problem('button','Unknown remote button.');
+    const value=(aliases[key]||[key]).map(k=>codes[k]).find(remoteCode)||fallback[key];
+    const headers={...authHeaders(session),'Content-Type':'text/xml; charset=UTF-8',
+      SOAPAction:'"urn:schemas-sony-com:service:IRCC:1#X_SendIRCC"'};
+    const soap='<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" '+
+      's:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><s:Body>'+
+      '<u:X_SendIRCC xmlns:u="urn:schemas-sony-com:service:IRCC:1"><IRCCCode>'+
+      value+'</IRCCCode></u:X_SendIRCC></s:Body></s:Envelope>';
+    const host=session.host;
+    let path=this.paths.get(host)||'/sony/IRCC';
+    let response=await this.request(host,path,headers,soap);
+    // Only a missing endpoint is safe to retry. Retrying a timeout can double a key press.
+    if(response.status===404){
+      path=path==='/sony/IRCC'?'/sony/ircc':'/sony/IRCC';
+      response=await this.request(host,path,headers,soap);
+    }
+    ensureAccepted(response);
+    if(/<(?:\w+:)?Fault\b/i.test(response.body))throw problem('protocol','That button is unavailable on this TV.');
+    this.paths.set(host,path);
+  }
+}
+if(typeof module!=='undefined')module.exports={Sony,validHost};</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+  info:'M12 11v6 M12 7v.25 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+  power:'M12 2v10 M6.5 5a9 9 0 1 0 11 0',
+  tv:'M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2 M8 21h8 M12 18v3',
+  left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',
+  back:'M4 10h10a6 6 0 0 1 0 12h-3 M9 4l-6 6 6 6',
+  home:'M3.5 10 12 3l8.5 7v9a2 2 0 0 1-2 2H15v-7H9v7H5.5a2 2 0 0 1-2-2Z',
+  input:'M4 7V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2 M2 12h13 M10 7l5 5-5 5',
+  control:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  toggle:'M4 5v14l10-7zM17 5v14m4-14v14',
+  guide:'M4 5h16v14H4zM4 10h16M4 15h16M10 10v5M15 15v4',
+  mute:'M2 9h4l6-5v16l-6-5H2Z M16 9l6 6m0-6-6 6',
+  plus:'M12 4v16M4 12h16',minus:'M4 12h16',close:'M6 6l12 12M6 18 18 6',
+  play:'M7 5Q7 3 9 4L21 11Q22.5 12 21 13L9 20Q7 21 7 19Z',
+  pause:'M6 4h4v16H6zM14 4h4v16h-4z',forward:'M2 5v14l10-7zM12 5v14l10-7z',
+  rewind:'M22 5v14l-10-7zM12 5v14L2 12z'
+};
+for(const el of document.querySelectorAll('[data-icon]')){
+  const k=el.dataset.icon;
+  const solid=['play','pause','forward','rewind'].includes(k);
+  el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(solid?1:1.9)+'" fill="'+(solid?'currentColor':'none')+'"><path d="'+icons[k]+'"/></svg>');
+}
+
+const wk=window.webkit?.messageHandlers?.remote;
+const platform=wk?(p=>wk.postMessage(p)):null;
+const sony=new Sony(platform);
+const pairDialog=$('pair'), keypad=$('keypad');
+let session=null,details=null,clientID='',phase='request',pendingHost='',busy=false,queue=[],sending=false;
+let toastID,holdID,pointer,repeatCount=0,version=0;
+let demoState=null;
+
+// The demo never uses the network or modifies a real TV's saved credentials.
+function toggleDemo(){
+  if(busy||sending)return;
+  for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  stopHold();queue=[];version++;$('toast').hidden=true;
+  if(demoState){
+    demoState=null;
+    $('tryDemo').textContent='Try without a TV';
+    $('device').classList.remove('demo');
+    $('device').removeAttribute('aria-label');
+    updateButtons();if(session)checkSession();
+    else status('Choose a TV on your Wi-Fi');
+    return;
+  }
+  demoState={volume:20,channel:5,muted:false,power:true,digits:'',input:0};
+  updateButtons();$('tryDemo').textContent='Leave demo';
+  $('device').classList.add('demo');
+  $('device').setAttribute('aria-label','Leave demo and return to TV setup');
+  $('name').textContent='Demo TV · Tap to exit';
+  $('status').dataset.live='no';
+  $('status').textContent='Try a button below';
+}
+function demoPress(key){
+  const d=demoState,light=$('status');
+  if(key==='Power')d.power=!d.power;
+  if(!d.power){light.textContent='Off · Tap power to turn on';return;}
+  let result={Power:'On',Return:'Back',Confirm:'OK',Forward:'Fast forward',Subtitle:'Captions'}[key]||key;
+  if(key.startsWith('Volume')){
+    d.volume=Math.max(0,Math.min(100,d.volume+(key==='VolumeUp'?1:-1)));
+    d.muted=false;result='Volume '+d.volume;
+  }else if(key==='Mute'){
+    d.muted=!d.muted;result=d.muted?'Muted':'Volume '+d.volume;
+  }else if(key.startsWith('Channel')){
+    d.channel=Math.min(9999,Math.max(1,d.channel+(key==='ChannelUp'?1:-1)));
+    result='Channel '+d.channel;
+  }else if(key==='Input'){
+    d.input=(d.input+1)%3;result=['TV','HDMI 1','HDMI 2'][d.input];
+  }else if(key.startsWith('Num')||key==='Dot'){
+    d.digits=(d.digits+(key==='Dot'?'.':key.slice(-1))).slice(-5);
+    result='Channel '+d.digits;
+  }else if(key==='Confirm'&&d.digits){
+    d.channel=parseInt(d.digits,10)||1;result='Channel '+d.digits;d.digits='';
+    keypad.close();
+  }
+  light.textContent=result;
+  $('numTitle').textContent=keypad.open?'Demo · '+result:'Keypad';
+}
+
+function notify(s){
+  clearTimeout(toastID);
+  if(keypad.open)keypad.close();
+  $('toast').textContent=s;$('toast').hidden=false;
+  toastID=setTimeout(()=>{$('toast').hidden=true;},4000);
+}
+function showError(s=''){
+  $('error').textContent=s;$('error').hidden=!s;
+  if(s)$('error').scrollIntoView({block:'nearest'});
+}
+function updateButtons(){
+  const brand=demoState?null:session?.brand,apple=brand==='apple';
+  for(const key of ['ControlCenter','PlayPause','Guide','Input','Mute']){
+    document.querySelector('main [data-key="'+key+'"]').hidden=['Input','Mute'].includes(key)?apple:!apple;
+  }
+  $('more').hidden=apple;
+  const info=brand==='vizio'||brand==='philips';
+  for(const [key,hidden] of Object.entries({Display:!info,Guide:info,Dot:brand==='panasonic',Exit:brand!=='panasonic'})){
+    keypad.querySelector('[data-key="'+key+'"]').hidden=hidden;
+  }
+}
+function status(text,live=false){
+  updateButtons();
+  $('name').textContent=details?.model||'Connect your TV';
+  $('status').textContent=text;
+  $('status').dataset.live=live?'yes':'no';
+}
+async function google(op,host,extra={}){
+  try{return await platform({op,host,...extra});}
+  catch(err){throw problem('google',err?.message||'Could not reach Google TV. Check Wi-Fi and try again.');}
+}
+const systems={
+  google:['Request Google TV code','For Google TV and Android TV, including compatible Sony, TCL and Hisense models.'],
+  apple:['Request Apple TV code','Choose your Apple TV box. Enter the four digits it displays on screen.'],
+  samsung:['Connect to Samsung','Choose Allow on your Tizen TV when Telly asks to connect.'],
+  lg:['Connect to LG','Enable LG Connect Apps if available. Accept the request on your TV.'],
+  vizio:['Request VIZIO PIN','Your SmartCast TV will display a four-digit PIN.'],
+  request:['Request Sony PIN','Enable IP control on your BRAVIA. For Android models, try Google TV first.'],
+  key:['Connect with key','Use the pre-shared key from your BRAVIA IP control settings.'],
+  philips:['Connect to Philips','Older TVs with jointSPACE v1 enabled only. No PIN. Use trusted Wi-Fi.'],
+  panasonic:['Connect to Panasonic','Enable TV Remote in VIERA network settings. Only models without PIN pairing.']
+};
+let pinBrand='',action=0;
+const isLegacy=mode=>['request','key','philips','panasonic'].includes(mode);
+async function brandAction(op,brand,host,extra={}){
+  try{return await platform({op,brand,host,...extra});}
+  catch(err){throw problem('brand',err?.message||'Could not connect. Check the TV and Wi-Fi.');}
+}
+function setPhase(step){
+  if(phase==='code'&&step!=='code')platform({op:'tvCancel'}).catch(()=>{});
+  if(phase==='pin'&&pinBrand)platform({op:'brandCancel'}).catch(()=>{});
+  const entering=step==='pin'||step==='code';
+  $('tvCode').value='';$('codeStep').hidden=step!=='code';
+  phase=step;
+  $('title').textContent=entering?'Pair with your TV':'Connect your TV';
+  $('setup').hidden=entering;$('pinStep').hidden=step!=='pin';$('keyStep').hidden=step!=='key';
+  $('saved').hidden=!session||entering;
+  $('pin').value='';$('key').value='';
+  $('pairButton').textContent=entering?'Pair TV':systems[step][0];
+  if(!entering){
+    pinBrand='';
+    const legacy=isLegacy(step);
+    $('legacy').hidden=!legacy;
+    if(legacy)$('legacy').value=step;
+    for(const b of document.querySelectorAll('[data-tv]')){
+      b.setAttribute('aria-pressed',String(b.dataset.tv===(legacy?'legacy':step)));
+    }
+    $('guideText').textContent=systems[step][1];
+    $('ipLabel').textContent=step==='apple'?'Apple TV IP address':'TV IP address';
+    $('portBox').hidden=step!=='apple';
+  }else{
+    const name=pinBrand==='apple'?'Apple TV':pinBrand==='vizio'?'VIZIO TV':'Sony TV';
+    $('pinHelp').textContent='Enter the four digits shown on your '+name+'.';
+  }
+  showError();
+}
+function restore(saved){
+  session=saved?.session||null;
+  clientID=session&&!session.brand&&/^telly:[a-f0-9]{24}$/.test(saved.id)?saved.id:'';
+  details=session?{model:saved.model||'TV',codes:{}}:null;
+  version++;queue=[];stopHold();updateButtons();
+}
+function deviceRow(label,host){
+  const button=document.createElement('button'),address=document.createElement('span');
+  button.type='button';button.textContent=label;
+  address.textContent=host;button.append(address);
+  return button;
+}
+async function showSaved(){
+  const box=$('savedTVs');box.replaceChildren();
+  if(!session)return;
+  const current=session;
+  try{
+    const rows=await platform({op:'list'});
+    if(!pairDialog.open||current!==session||!Array.isArray(rows))return;
+    for(const row of rows){
+      if(!validHost(row.host))continue;
+      const button=deviceRow(row.model,row.host);
+      button.onclick=()=>work(async()=>{
+        restore(await platform({op:'select',host:row.host}));
+        pairDialog.close();await checkSession();
+      },'Switching…');
+      box.append(button);
+    }
+  }catch{showError('Could not load saved TVs.');}
+}
+function showPair(){
+  if(demoState){toggleDemo();return;}
+  if(keypad.open)keypad.close();
+  $('toast').hidden=true;
+  if(pairDialog.open)return;
+  stopHold();queue=[];
+  $('ip').value=session?.host||'';$('port').value='';$('ipHelp').open=false;
+  $('savedDetails').textContent=session?details.model+' at '+session.host:'';
+  $('forget').textContent='Forget this TV';
+  $('candidates').replaceChildren();
+  setPhase(session?.brand||(session?.psk?'key':session?.cookie?'request':'google'));
+  if(!platform){
+    $('pairForm').hidden=true;
+    showError('Open Telly on your iPhone to pair. You can try the demo here.');
+  }
+  pairDialog.showModal();showSaved();
+  pairDialog.scrollTop=0;
+}
+async function work(task,label='Connecting…'){
+  if(busy)return;
+  busy=true;
+  showError();
+  const oldLabel=$('pairButton').textContent;
+  $('pairButton').textContent=label;
+  const controls=pairDialog.querySelectorAll('button:not(#cancelPair),input,select');
+  for(const el of controls)el.disabled=true;
+  try{await task();}
+  catch(e){showError(e.type?e.message:'Could not save or load the pairing. Check Keychain access and try again.');}
+  finally{
+    $('cancelPair').hidden=true;
+    if($('pairButton').textContent===label)$('pairButton').textContent=oldLabel;
+    for(const el of controls)el.disabled=false;
+    busy=false;
+  }
+}
+function newID(){
+  const bytes=crypto.getRandomValues(new Uint8Array(12));
+  return 'telly:'+Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function finishPairing(candidate){
+  const info=await sony.inspect(candidate);
+  await platform({op:'save',value:{session:candidate,model:info.model,id:clientID}});
+  session=candidate;details=info;version++;
+  status('Connected',true);pairDialog.close();
+}
+$('device').onclick=showPair;
+$('demo').onclick=$('tryDemo').onclick=toggleDemo;
+$('about').onclick=()=>{$('info').showModal();$('info').scrollTop=0;};
+$('more').onclick=()=>{
+  if(!session&&!demoState)return showPair();
+  $('numTitle').textContent=demoState?'Demo keypad':'Keypad';
+  keypad.showModal();
+};
+for(const d of [keypad,pairDialog,$('info')]){
+  d.querySelector('.close').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top&&!busy)d.close();});
+}
+pairDialog.oncancel=e=>{if(busy)e.preventDefault();};
+for(const button of document.querySelectorAll('[data-tv]')){
+  button.onclick=()=>setPhase(button.dataset.tv==='legacy'?$('legacy').value:button.dataset.tv);
+}
+$('legacy').onchange=()=>setPhase($('legacy').value);
+$('retryGoogle').onclick=()=>setPhase('google');
+$('restart').onclick=()=>setPhase(pinBrand||'request');
+$('tvCode').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^0-9A-F]/g,'');showError();};
+$('pin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');showError();};
+$('cancelPair').onclick=()=>{
+  action++;$('cancelPair').hidden=true;
+  if(pinBrand){setPhase(pinBrand);return;}
+  platform({op:'brandCancel'}).catch(()=>{});
+};
+pairDialog.onclose=()=>{
+  if(phase==='code')platform({op:'tvCancel'}).catch(()=>{});
+  if(phase==='pin'&&pinBrand)platform({op:'brandCancel'}).catch(()=>{});
+  phase='';pinBrand='';$('tvCode').value='';$('pin').value='';$('key').value='';
+};
+$('credits').ontoggle=async()=>{
+  if(!$('credits').open||$('licenseText').textContent)return;
+  try{$('licenseText').textContent=await platform({op:'notices'});}
+  catch{$('licenseText').textContent='See ThirdPartyNotices.txt in the Telly repository.';}
+};
+$('ip').oninput=()=>{showError();$('key').value='';$('port').value='';};
+$('pairForm').onsubmit=e=>{
+  e.preventDefault();
+  const host=(phase==='pin'||phase==='code')?pendingHost:$('ip').value.trim().replace(/,/g,'.');
+  if(!validHost(host))return showError('Use the TV’s local IPv4 address, like 192.168.1.24.');
+  if(!clientID)clientID=newID();
+  document.activeElement?.blur();
+  const label=['samsung','lg'].includes(phase)?'Allow Telly on your TV…':'Connecting…';
+  work(async()=>{
+    if(['apple','samsung','lg','vizio','philips','panasonic'].includes(phase)||(phase==='pin'&&pinBrand)){
+      const brand=pinBrand||phase,code=$('pin').value.trim();
+      if(phase==='pin'&&!/^\d{4}$/.test(code))throw problem('code','Enter all four digits from the TV.');
+      const port=Number($('port').value||49153);
+      if(brand==='apple'&&(!Number.isInteger(port)||port<1024||port>65535))throw problem('port','Check the Companion port or find nearby TVs again.');
+      const attempt=++action;
+      $('pin').value='';$('cancelPair').hidden=false;
+      let result;
+      try{
+        result=await brandAction(phase==='pin'?'brandFinish':'brandStart',brand,host,{port,code});
+      }catch(err){if(action===attempt)throw err;return;}
+      if(action!==attempt)return;
+      if(result.needsPIN){
+        pendingHost=host;pinBrand=brand;setPhase('pin');pairDialog.scrollTop=0;return;
+      }
+      session=result.session;details={model:result.model,codes:{}};clientID='';version++;
+      pinBrand='';status('Connected',true);pairDialog.close();return;
+    }
+    if(phase==='google'){
+      await google('tvStart',host);
+      pendingHost=host;setPhase('code');pairDialog.scrollTop=0;return;
+    }
+    if(phase==='code'){
+      const code=$('tvCode').value.trim().toUpperCase();
+      if(!/^[A-F0-9]{6}$/.test(code))throw problem('code','Enter all six characters shown on the TV.');
+      $('tvCode').value='';
+      const info=await google('tvCode',host,{code});
+      const candidate={host,fingerprint:info.fingerprint};
+      await platform({op:'save',value:{session:candidate,model:info.model,id:clientID}});
+      session=candidate;details=info;version++;
+      status('Connected',true);pairDialog.close();return;
+    }
+    if(phase==='key'){
+      const key=$('key').value;$('key').value='';
+      return finishPairing(await sony.withKey(host,key));
+    }
+    const first=phase==='request';
+    const pin=first?undefined:$('pin').value.trim();
+    const candidate=await sony.pair(host,clientID,pin);
+    if(!candidate){
+      pendingHost=host;
+      setPhase('pin');pairDialog.scrollTop=0;
+      return;
+    }
+    await finishPairing(candidate);
+  },label);
+};
+$('forget').onclick=()=>{
+  if($('forget').textContent!=='Confirm forget'){
+    $('forget').textContent='Confirm forget';return;
+  }
+  work(async()=>{
+    restore(await platform({op:'clear'}));
+    $('ip').value='';$('saved').hidden=true;queue=[];setPhase('google');
+    pairDialog.close();if(session)await checkSession();else status('Choose a TV on your Wi-Fi');
+  },'Forgetting…');
+};
+async function checkSession(port){
+  const epoch=++version;
+  status('Checking connection…');
+  try{
+    const info=session.brand?await brandAction('brandCheck',session.brand,session.host,port?{port}:{}):session.fingerprint?await google('tvCheck',session.host,{fingerprint:session.fingerprint}):await sony.inspect(session);
+    if(epoch!==version)return;
+    details=info;status('Connected',true);
+  }catch(e){
+    if(epoch!==version)return;
+    status(e.type==='auth'?'Pair again':'Offline · Tap to reconnect');
+    if(pairDialog.open)throw e;
+  }
+}
+$('reconnect').onclick=()=>work(async()=>{
+  await checkSession();
+  if($('status').dataset.live==='yes')pairDialog.close();
+},'Checking…');
+$('discovery').hidden=!wk;
+$('find').onclick=async()=>{
+  const btn=$('find'),box=$('candidates');
+  btn.disabled=true;$('findLabel').textContent='Looking for TVs…';box.replaceChildren();
+  try{
+    const results=await platform({op:'discover'});
+    for(const hit of results){
+      if(!validHost(hit.host))continue;
+      const b=deviceRow(hit.name,hit.host);
+      b.onclick=()=>{
+        if(busy)return;
+        if(Object.hasOwn(systems,hit.brand))setPhase(hit.brand);
+        $('port').value=hit.port||'';$('ip').value=hit.host;$('key').value='';showError();box.replaceChildren();
+        if(session?.brand==='apple'&&hit.brand==='apple'&&hit.host===session.host&&hit.port){
+          work(async()=>{await checkSession(Number(hit.port));pairDialog.close();},'Checking…');
+        }
+      };
+      box.append(b);
+    }
+    if(!box.children.length){
+      const p=document.createElement('p');p.textContent='No TVs advertised. Choose the system and enter its IP address below.';box.append(p);
+    }
+  }catch{showError('Discovery unavailable. Enter the IP address instead.');}
+  finally{$('findLabel').textContent='Find nearby TVs';btn.disabled=busy;}
+};
+async function press(key,repeating=false){
+  if(demoState){demoPress(key);return;}
+  if(!session){showPair();return;}
+  if(pairDialog.open||busy)return;
+  if(sending&&(queue.length>=5||repeating||key==='Power'))return;
+  queue.push(key);
+  if(sending)return;
+  sending=true;
+  try{
+    while(queue.length){
+      const epoch=version,command=queue.shift();
+      if(wk)platform({op:'haptic'}).catch(()=>{});
+      try{
+        if(session.brand){
+          const result=await brandAction('brandPress',session.brand,session.host,{key:command});
+          if(epoch===version&&result?.notice){queue=[];stopHold();notify(result.notice);}
+        }
+        else if(session.fingerprint)await google('tvKey',session.host,{fingerprint:session.fingerprint,key:command});
+        else await sony.press(session,command,details.codes);
+        if(epoch===version)status(command==='Power'?'Power command sent':'Connected',true);
+      }catch(e){
+        if(epoch===version){
+          stopHold();queue=[];
+          if(['network','auth','google','brand'].includes(e.type))status(e.type!=='auth'?'Offline · Tap to reconnect':'Pair again');
+          notify(e.message);
+        }
+      }
+    }
+  }finally{sending=false;}
+}
+function stopHold(){
+  clearTimeout(holdID);
+  pointer?.classList.remove('pressed');
+  pointer=null;
+}
+for(const b of document.querySelectorAll('[data-key]')){
+  const k=b.dataset.key;
+  const canRepeat=['Up','Down','Left','Right','VolumeUp','VolumeDown','ChannelUp','ChannelDown'].includes(k);
+  if(!canRepeat){b.onclick=()=>press(k);continue;}
+  b.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    if(!session&&!demoState)return showPair();
+    b.setPointerCapture(e.pointerId);
+    stopHold();pointer=b;b.classList.add('pressed');repeatCount=0;press(k);
+    holdID=setTimeout(function repeat(){
+      if(pointer!==b||++repeatCount>20)return stopHold();
+      press(k,true);holdID=setTimeout(repeat,175);
+    },470);
+  });
+  for(const event of ['lostpointercapture','pointercancel','pointerup'])b.addEventListener(event,()=>{if(pointer===b)stopHold();});
+  b.addEventListener('click',e=>{if(!e.detail)press(k);});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopHold();queue=[];}});
+window.addEventListener('blur',stopHold);
+async function boot(){
+  if(!platform)return status('Preview · Open the iPhone app to pair');
+  try{
+    const saved=await platform({op:'load'});
+    if(saved?.session&&validHost(saved.session.host)){
+      restore(saved);
+      if(!demoState)await checkSession();
+    }
+  }catch{notify('Could not restore the saved TV. Tap the device bar to pair.');}
+}
+boot();</script>
+</body>
+</html>

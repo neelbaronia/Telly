@@ -1,0 +1,17 @@
+Control compatible TVs from one iPhone. Telly puts a large directional pad, volume and playback controls within reach. Tap the TV bar to switch rooms without pairing again.
+
+Get connected
+
+Join the same home network as your TV, choose Find nearby TVs or enter its local address, then follow the instructions on screen. Some TVs require you to approve Telly with the original remote. Use Try without a TV to explore the controls first.
+
+Choose your TV system
+
+Telly includes controls for Google TV and Android TV with Remote Service v2, Apple TV boxes with Companion Link, Samsung Tizen with secure local control, LG webOS with secure second-screen control, and VIZIO SmartCast. Selected older Sony BRAVIA, Philips jointSPACE v1 and Panasonic VIERA models offer local IP control under Other TVs.
+
+Compatibility varies by model, firmware and app. Seeing a TV in discovery does not guarantee remote control. Some devices can only be turned off over Wi-Fi. Roku OS, Fire TV, VIDAA and Titan OS are unsupported.
+
+Privacy
+
+No account, ads or analytics. Telly sends commands directly to your local TV and saves pairing details in your iPhone’s Keychain. Use trusted networks, especially with legacy controls that use unencrypted HTTP.
+
+Telly is independent of the manufacturers named here.

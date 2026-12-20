@@ -1,0 +1,31 @@
+name: iPhone build and remote tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use the newest installed stable Xcode
+        run: |
+          latest=$(ls -d /Applications/Xcode_[0-9]*.app | grep -v -E 'beta|RC' | sort -V | tail -1)
+          if [ -n "$latest" ]; then sudo xcode-select --switch "$latest/Contents/Developer"; fi
+          xcodebuild -version
+          xcrun swift --version
+      - name: Test adapters and storage
+        run: Tests/run.sh
+      - name: Build for iPhone without personal signing
+        run: xcodebuild -quiet -project ios/Telly.xcodeproj -scheme Telly -configuration Debug -destination 'generic/platform=iOS' -disableAutomaticPackageResolution CODE_SIGNING_ALLOWED=NO build
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.66.1
+      - run: node Tests/interface.cjs
