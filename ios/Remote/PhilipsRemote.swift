@@ -24,7 +24,8 @@ final class PhilipsRemote {
         "Confirm": "Confirm", "Menu": "Options", "Display": "Info", "Subtitle": "Subtitle",
         "VolumeUp": "VolumeUp", "VolumeDown": "VolumeDown", "Mute": "Mute",
         "ChannelUp": "ChannelStepUp", "ChannelDown": "ChannelStepDown", "Dot": "Dot",
-        "Play": "PlayPause", "Pause": "Pause", "Rewind": "Rewind", "Forward": "FastForward",
+        "PlayPause": "PlayPause", "Play": "PlayPause", "Pause": "Pause",
+        "Rewind": "Rewind", "Forward": "FastForward",
         "Num0": "Digit0", "Num1": "Digit1", "Num2": "Digit2", "Num3": "Digit3", "Num4": "Digit4",
         "Num5": "Digit5", "Num6": "Digit6", "Num7": "Digit7", "Num8": "Digit8", "Num9": "Digit9"
     ]

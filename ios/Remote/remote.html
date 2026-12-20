@@ -5,170 +5,268 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Telly</title>
-<style>:root{color-scheme:dark;--ink:#f5f5f7;--soft:#b5b8c1;--bg:#101216;--hot:#ff7147;--edge:#393d44;--hi:#373a41;--lo:#262930;--safeTop:env(safe-area-inset-top,0px);--safeBottom:env(safe-area-inset-bottom,0px);--usable:calc(100vh - var(--safeTop) - var(--safeBottom));font:16px -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+<style>
+:root{
+  color-scheme:light;
+  --ink:#26172a;--paper:#fff0cf;--orange:#ff8236;--sun:#f8ed7b;--soft:#55312c;
+  --dots:radial-gradient(#4a01051a .65px,transparent .85px) 0 0/4px 4px;
+  --safeTop:env(safe-area-inset-top,0px);--safeBottom:env(safe-area-inset-bottom,0px);
+  --usable:calc(100vh - var(--safeTop) - var(--safeBottom));
+  --mono:ui-monospace,'SFMono-Regular',Menlo,monospace;
+  font:600 16px var(--mono);background:var(--orange);color:var(--ink);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
 @supports(height:100dvh){:root{--usable:calc(100dvh - var(--safeTop) - var(--safeBottom))}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:radial-gradient(ellipse at 50% 22%,#1c1f25 0%,#121419 51%,#0f1014 100%)}
-main{padding:clamp(8px,1.8vh,18px) clamp(18px,6.4vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:10px;max-width:448px;min-height:min(900px,var(--usable));margin:0 auto}
-body{padding:var(--safeTop) 0 var(--safeBottom);min-height:100vh}
-button,input,summary{font:inherit;outline-offset:3px;outline-color:var(--hot)}
-button{background:none;border:0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:inherit;min-height:44px;min-width:44px;touch-action:manipulation;transition:transform .1s,filter .13s;-webkit-user-select:none;user-select:none}
-button:disabled{opacity:.55}
-button:active,button.pressed{transform:scale(.96);filter:brightness(1.35)}
-svg{width:24px;height:24px;display:block;flex-shrink:0}
-header,.bar,.row{display:flex;align-items:center;justify-content:space-between}
+body{margin:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--dots);padding:var(--safeTop) 0 var(--safeBottom)}
+button,input,summary,select{font:inherit;color:inherit;outline-offset:3px;outline-color:var(--ink)}
+button{appearance:none;background:none;border:0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;min-height:44px;min-width:44px;touch-action:manipulation;transition:transform .08s,filter .08s;user-select:none;-webkit-user-select:none}
+button:disabled{opacity:.58}
+button:active,button.pressed{transform:translateY(2px);filter:brightness(.91)}
+svg{width:24px;height:24px;display:block;flex-shrink:0;pointer-events:none}
 h1,h2,p{margin:0}
-h1{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-1.3px;font-size:29px}
-#logo svg{width:34px;height:34px;border-radius:10px}
-.power,.close{border-radius:50%;background:#292c32;width:48px;height:48px;border:1px solid #3a3d45}
-.power{color:#ff7951;background:#332320;border-color:#5c3930}
-.power svg{width:25px;height:25px;stroke-width:2.25}
-#device{padding:11px 16px;gap:14px;border-radius:20px;text-align:left;background:linear-gradient(112deg,#30333a,#26282e);border:1px solid #41434a;box-shadow:0 4px 8px #0002;min-height:62px}
-.deviceGlyph{color:var(--hot)}
-.deviceGlyph svg{width:28px;height:28px}
-.identity{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-#name{font-weight:610;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#status{color:var(--soft);font-size:13px}
-#status[data-live=yes]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#78dca5;margin:0 6px 1px 0}
-.caret svg{color:var(--soft);width:19px}
-.pad{width:clamp(205px,min(68vw,calc(var(--usable) * .352)),298px);aspect-ratio:1;flex:none;border-radius:50%;align-self:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle,#1c1e24 30%,transparent 32%),linear-gradient(165deg,#43464e 3%,#2d3038 43%,#23262b 88%);box-shadow:0 0 0 4px #0e0f13,0 0 0 5px #ffffff0b,0 13px 20px #0006,inset 0 1px 1px #ffffff45,inset 0 -3px 5px #07080b9c;margin:6px auto}
-.pad:before{content:"";border:1px solid #ffffff0d;inset:5px;position:absolute;border-radius:50%;pointer-events:none}
-.pad button{position:absolute;touch-action:none;width:100%;height:100%;inset:0;min-height:0;border-radius:50%}
-.pad button:active,.pad button.pressed{background-color:#ffffff0e;transform:none}
-.pad svg{width:12%;height:12%;stroke-width:2.4;position:absolute}
-.pad [data-key=Up]{clip-path:polygon(0 0,100% 0,50% 50%)}
-.pad [data-key=Down]{clip-path:polygon(0 100%,100% 100%,50% 50%)}
-.pad [data-key=Left]{clip-path:polygon(0 0,0 100%,50% 50%)}
-.pad [data-key=Right]{clip-path:polygon(100% 0,100% 100%,50% 50%)}
-.pad [data-key=Up] svg{top:9.5%}
-.pad [data-key=Down] svg{bottom:9.5%}
-.pad [data-key=Left] svg{left:9.5%}
-.pad [data-key=Right] svg{right:9.5%}
-.pad button[data-key=Confirm]{inset:31%;height:38%;width:38%;background:linear-gradient(155deg,#ff8c60,#ff633a);font-weight:700;color:#241a17;font-size:22px;letter-spacing:-.5px;box-shadow:inset 0 2px 3px #ffffff59,inset 0 -3px 5px #be3e1a66,0 0 0 5px #191a1f,0 0 0 6px #ffffff14,0 6px 12px #0009}
-.pad button[data-key=Confirm]:active{transform:scale(.96)}
-.row{gap:clamp(10px,3.3vw,18px);align-items:stretch}
-.row>*{flex:1}
-.shortcuts button,.rocker,.center button,.playback,.digits button{background:linear-gradient(160deg,var(--hi),var(--lo) 80%);border-radius:24px;border:1px solid #3b3d44;box-shadow:inset 0 1px 0 #ffffff10,0 3px 0 #08090c,0 4px 7px #08090c77}
-.shortcuts button{flex-direction:column;font-size:12px;gap:4px;font-weight:530;border-radius:19px;height:clamp(55px,calc(var(--usable) * .081),70px)}
-.shortcuts svg{height:23px;width:23px}
-.lower{height:clamp(128px,calc(var(--usable) * .19),170px)}
-.rocker,.center{display:flex;flex-direction:column;text-align:center;justify-content:center}
-.rocker{border-radius:32px}
-.rocker span{color:#c1c4cf;letter-spacing:1.6px;text-transform:uppercase;font-size:12px;font-weight:650;pointer-events:none}
-.rocker button{border-radius:32px;flex:1;touch-action:none}
-.rocker button:active,.rocker button.pressed{background:#ffffff0e}
-.rocker svg{width:27px;height:27px;stroke-width:2.25}
-.center{gap:12px}
-.center button{flex:1;border-radius:20px}
-#more{font-size:19px;font-weight:600;letter-spacing:1.6px}
-.playback{border-radius:30px;display:flex;align-items:stretch;height:clamp(48px,calc(var(--usable) * .074),64px);background:linear-gradient(#272930,#23252b)}
-.playback button{flex:1;border-radius:25px}
-.playback button:active{background:#ffffff1a}
-dialog{position:fixed;inset:auto 0 0 0;margin:auto auto 0;border-radius:28px 28px 0 0;padding:22px 24px max(24px,var(--safeBottom));color:var(--ink);background:#1d2025;border:1px solid #3b3e47;width:min(100%,470px);max-width:100%;max-height:calc(100% - var(--safeTop) - 8px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -10px 48px #0005}
-dialog::backdrop{background:#05060acc}
-.bar{margin-bottom:12px;gap:10px}
-h2{font-size:24px;letter-spacing:-.6px}
-.close{height:44px;width:44px;flex:none}
-.close svg{width:20px}
-p{font-size:15px;color:#d0d1d8;line-height:1.42;margin-bottom:14px}
-label{display:block;margin:14px 0 7px;font-size:14px;font-weight:600}
-input{font-size:18px;letter-spacing:.3px;padding:14px 16px;background:#0f1116;border:1px solid #454954;color:var(--ink);border-radius:13px;width:100%;user-select:text;-webkit-user-select:text}
-input:focus{outline:2px solid var(--hot)}
-summary{cursor:pointer;line-height:1.35;font-size:14px;font-weight:550;color:#f4f4f6;padding:12px 0}
-details p,.small{font-size:13px;color:var(--soft);margin:0 0 10px}
-.small{margin:8px 0 2px}
-.systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 10px}
-.systems button{display:flex;flex-direction:column;gap:3px;border:1px solid #41444c;border-radius:14px;background:#292c32;font-size:clamp(13px,3.6vw,16px);font-weight:630;min-height:60px}
-.systems small{font-size:11px;font-weight:480;color:#b5b8c1}
-.systems [aria-pressed=true]{border-color:var(--hot);background:#3a2925;color:#ff936f}
-.systems [aria-pressed=true] small{color:#ffd1bd}
-#legacy{width:100%;font:inherit;padding:12px;border:1px solid #555961;border-radius:13px;background:#292c32;color:var(--ink)}
-#find{margin:0 0 4px;gap:8px;background:#353841}
-#find svg{width:19px;height:19px;color:var(--hot)}
-#ipHelp summary{color:var(--soft);font-size:13px}
-#guideText{min-height:2.75em;margin:0;line-height:1.38}
-#pairButton{margin-top:6px}
-#licenseText{max-height:48vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--soft)}
-#saved{padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid #ffffff18}
-#savedDetails{margin-bottom:0;font-weight:600;overflow-wrap:anywhere}
-#savedTVs button,#candidates button{width:100%;font-size:14px;color:#ffac8c;justify-content:flex-start;text-align:left;border-bottom:1px solid #ffffff13;gap:8px}
-#savedTVs span,#candidates span{color:var(--soft);font-size:12px;white-space:nowrap;flex:none;margin-left:auto}
-#pair .small{font-size:13px}
-#cancelPair{margin-top:0}
-.primary,.secondary,.link{width:100%;border-radius:16px;margin-top:12px;min-height:50px;font-weight:650;color:#151519;background:var(--hot)}
-.secondary{background:#353841;color:white}
-.link{background:none;min-height:44px;color:#ffa387;font-size:14px;margin-top:4px}
-.danger,#error{color:#ff957c}
-#error{margin:14px 0 0}
-#tvCode,#pin{font:600 28px ui-monospace,monospace;text-align:center;letter-spacing:.38em;padding-left:1em}
-#toast{position:fixed;z-index:10;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--safeBottom));width:max-content;max-width:min(370px,92vw);font-size:14px;line-height:1.35;box-shadow:0 5px 30px #0008;border-radius:16px;background:#fff3e7;color:#261e1b;padding:13px 18px}
-.digits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:20px 0}
-.digits button{border-radius:16px;height:clamp(49px,8vh,70px);font-size:20px;font-weight:600}
-.digits button:nth-last-child(-n+3){font-size:14px}
-#candidates button{width:100%;font-size:14px;overflow-wrap:anywhere;color:#ffac8c}
-#candidates p{margin:8px auto;font-size:14px}
-@media(max-height:675px){main{gap:9px;padding-block:8px}.power{width:44px;height:44px}#device{min-height:52px;padding-block:7px}.pad{width:min(57vw,calc(var(--usable) * .335));min-width:160px}.lower{height:117px}.playback{height:45px}.shortcuts button{height:50px;gap:2px}}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
-@media(max-height:600px){main{gap:6px}.pad{width:160px}.rocker span{font-size:11px}.pad button[data-key=Confirm]{font-size:18px}}
-#about{margin-left:auto;margin-right:10px;color:#c0c4cc}
+header,.bar,.row,footer{display:flex;align-items:center;justify-content:space-between}
+main{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(10px,calc(var(--usable)*.025),24px) clamp(16px,5.25vw,26px) 8px;
+  max-width:470px;min-height:min(960px,var(--usable));margin:auto;gap:12px;
+}
+h1,.brand{display:flex;align-items:center;gap:clamp(8px,2.5vw,12px);flex:1}
+.word{width:clamp(102px,34vw,158px);height:auto}
+.sprite{width:clamp(39px,12vw,60px);height:auto}
+h1:after,.brand:after{content:"";flex:1;margin-left:4px;height:27px;background:repeating-linear-gradient(0deg,var(--ink) 0 3px,transparent 3px 6px)}
+.power,.close,.key,.rocker,.digits button,.systems button,.primary,.secondary{
+  border:2.5px solid var(--ink);border-radius:9px;box-shadow:0 4px var(--ink);background:var(--paper);
+}
+.power,.close{width:clamp(46px,calc(var(--usable)*.07),56px);aspect-ratio:1;flex:none}
+.power{color:var(--paper);background:var(--ink);box-shadow:none}
+.power svg{width:26px;height:26px}
+#about{width:clamp(44px,12.8vw,58px)}
 #about svg{width:22px;height:22px}
-#device.demo{border-color:#b96548;background:linear-gradient(110deg,#382c29,#28282b)}
+#device{
+  position:relative;text-align:left;justify-content:flex-start;gap:clamp(10px,4vw,20px);
+  min-height:clamp(76px,calc(var(--usable)*.132),116px);
+  padding:13px clamp(14px,4.8vw,24px);border-radius:14px;background:#29202f;color:#ffeead;
+  box-shadow:inset 0 0 0 4px #211326,inset 0 0 0 5px #ad8581,0 4px #331723;
+  overflow:hidden;text-transform:uppercase;
+}
+#device:after{position:absolute;inset:0;content:"";pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px)}
+#device .sprite{width:clamp(48px,17vw,80px);color:#ffe589;filter:drop-shadow(0 0 6px #ffca5333)}
+.identity{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+#name{font-size:clamp(17px,5.6vw,26px);letter-spacing:-.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status{font-size:clamp(11px,3.1vw,14px);color:#ffbc93;letter-spacing:.025em;line-height:1.3}
+#status:before{content:"> "}
 #device.demo .caret svg{transform:rotate(180deg)}
-#info .secondary{margin:0 0 12px}
-#info details{border-top:1px solid #ffffff1c}
+.caret svg{width:19px}
+.row{gap:clamp(8px,2.65vw,14px);align-items:stretch}
+.navigation{height:clamp(178px,calc(var(--usable)*.31),288px);gap:clamp(8px,3vw,15px)}
+.rocker{display:flex;flex-direction:column;justify-content:center;align-items:stretch;flex:0 0 clamp(48px,15vw,70px);margin-block:4px}
+.rocker span{letter-spacing:.03em;text-transform:uppercase;font-size:13px;font-weight:750;text-align:center;pointer-events:none}
+.rocker button{flex:1;touch-action:none;min-width:0;border-radius:5px}
+.rocker button:active,.rocker button.pressed{background:#f0d4ac}
+.rocker svg{width:28px;height:28px}
+.pad{
+  position:relative;isolation:isolate;overflow:hidden;flex:1;touch-action:none;
+  border:2.5px solid var(--ink);border-radius:18px;box-shadow:inset 0 3px 0 #8e3f2338,0 2px #ffd9a77a;
+  background:#ffa462 radial-gradient(#86380c42 1px, transparent 1.25px) center/11px 11px;
+}
+.pad button{position:absolute;touch-action:none;transition:none}
+.pad button:active,.pad button.pressed{filter:none;transform:none}
+.pad [data-key=Confirm]{inset:0;width:100%;height:100%;flex-direction:column;gap:clamp(7px,1.6vh,16px)}
+.pad [data-key=Confirm]>*{pointer-events:none}
+.pad .sprite{width:clamp(48px,calc(var(--usable)*.097),88px);transition:transform .18s ease-out}
+.pad.tracking .sprite{transition:none;transform:translate(var(--dx,0),var(--dy,0))}
+.pad .hint{padding:4px 7px;border-radius:5px;background:#ffb978;font-size:clamp(10px,2.9vw,13px);letter-spacing:-.035em;text-transform:uppercase}
+.pad .hint.short{display:none}
+.pad .arrow{width:clamp(44px,13vw,58px);height:clamp(44px,calc(var(--usable)*.069),58px);border-radius:10px}
+.pad .arrow svg{width:23px;height:23px}
+.pad .arrow.pressed,.pad .arrow:active{background:#ffcf84}
+.pad [data-key=Up]{inset:0 0 auto;margin:auto}
+.pad [data-key=Down]{inset:auto 0 0;margin:auto}
+.pad [data-key=Left]{inset:0 auto 0 0;margin:auto}
+.pad [data-key=Right]{inset:0 0 0 auto;margin:auto}
+.pad.hit{background-color:#ffbd75}
+.pad:focus-within{outline-offset:1px}
+.pad button:focus-visible{outline-offset:-4px}
+.eyes{transform-origin:50% 55%;animation:blink 5.5s infinite steps(1)}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}97%{transform:scaleY(.22)}}
+#device.sleep .eyes,.pad.sleep .eyes{animation:none;transform:scaleY(.22)}
+.playback{display:grid;grid-template-columns:1fr 2.7fr 1fr;height:clamp(62px,calc(var(--usable)*.109),96px)}
+.playback .key{border-radius:10px}
+.playback svg{width:clamp(26px,7.5vw,35px);height:auto}
+.playback .primaryKey{background:var(--sun);font-size:clamp(13px,3.8vw,18px);font-weight:850;letter-spacing:-.06em;gap:8px;text-transform:uppercase}
+.split{display:flex}
+.split button{flex:1;flex-direction:column;gap:2px;font-size:clamp(10px,3vw,13px)}
+.split button svg{width:20px;height:20px}
+.split button+button{border-left:2px solid var(--ink)}
+.split button:active{background:#f3d15d;transform:none}
+.shortcuts{height:clamp(58px,calc(var(--usable)*.092),84px)}
+.shortcuts button{flex:1;flex-direction:column;font-size:clamp(11px,3.3vw,15px);gap:6px;text-transform:uppercase;font-weight:750}
+.shortcuts svg{width:clamp(21px,6vw,28px);height:auto;stroke-width:2.2}
+#more svg{stroke-width:4}
+#device{--face:#29202f}
+.pad{--face:#ffa462}
+[data-icon=forward] svg{transform:scaleX(-1)}
+footer{border-top:2px dashed var(--ink);padding-top:4px;font-size:clamp(12px,3.4vw,15px)}
+footer button{gap:8px;flex:1;text-transform:uppercase}
+footer svg{width:21px;height:21px}
+footer .ascii{letter-spacing:.06em;font-weight:800;white-space:nowrap;font-size:1.12em}
+@media(max-width:355px),(max-height:660px){
+  .pad .hint.full{display:none}.pad .hint.short{display:block}
+  .playback .primaryKey{gap:5px}
+  #device{gap:9px;padding-inline:12px}
+}
+@media(max-height:640px){
+  main{gap:11px;padding-block:7px}
+  .power{width:44px}
+  #device{min-height:65px;padding-block:9px}
+  #device .sprite{width:46px}
+  .navigation{height:162px}
+  .pad .sprite{width:43px}
+  .pad [data-key=Confirm]{gap:4px}
+  .playback{height:55px}
+  .shortcuts{height:52px}
+  .shortcuts button{gap:3px}
+  footer{padding-top:0}
+}
+/* Setup, keypad and help */
+dialog{
+  position:fixed;inset:auto 0 0;margin:auto auto 0;width:min(100%,480px);max-width:100%;
+  padding:20px clamp(16px,5vw,24px) max(24px,var(--safeBottom));
+  max-height:calc(100% - var(--safeTop) - 4px);overflow-y:auto;overscroll-behavior:contain;
+  color:var(--ink);background:var(--dots),var(--orange);border:0;border-top:3px solid;border-radius:20px 20px 0 0;
+  box-shadow:0 -10px 48px #27152f40;
+}
+dialog::backdrop{background:#210c22a8}
+dialog .bar{margin-bottom:19px;gap:12px}
+h2{text-transform:uppercase;font-size:clamp(21px,6vw,28px);letter-spacing:-.055em;font-weight:900}
+.close{width:44px}
+.close svg{width:21px}
+p{font:550 15px/1.4 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;margin-bottom:14px}
+label{display:block;margin:14px 0 7px;font-size:14px;font-weight:700}
+input,select{font-size:17px;letter-spacing:.01em;padding:13px;background:var(--paper);border:2px solid;border-radius:8px;width:100%;user-select:text;-webkit-user-select:text}
+input:focus{outline:2px solid var(--ink)}
+summary{cursor:pointer;line-height:1.35;font-size:14px;font-weight:700;padding:13px 0}
+details p,.small{font-size:14px;color:var(--soft);margin:0 0 10px}
+.small{margin:8px 0 2px}
+.systems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 7px;margin:15px 0}
+.systems button{flex-direction:column;gap:4px;font-size:clamp(12px,3.4vw,16px);font-weight:720;min-height:60px;letter-spacing:-.045em}
+.systems small{font-size:11px;font-weight:540}
+.systems [aria-pressed=true]{background:var(--ink);color:var(--sun);box-shadow:0 4px #632b25;border-color:var(--ink)}
+#legacy{font-size:16px;padding:11px 8px}
+#find{margin:0 0 4px;gap:9px}
+#find svg{width:20px;height:20px}
+#ipHelp summary{font-size:13px}
+#guideText{min-height:2.75em;margin:0}
+#pairButton{margin-top:6px}
+#licenseText{max-height:46vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--paper)}
+#saved{padding-bottom:10px;margin-bottom:16px;border-bottom:2px dashed}
+#savedDetails{margin-bottom:0;font-weight:650;overflow-wrap:anywhere}
+#savedTVs button,#candidates button{width:100%;padding-block:10px;font-size:14px;justify-content:flex-start;text-align:left;border-bottom:1px solid #40203644;gap:8px;overflow-wrap:anywhere}
+#savedTVs span,#candidates span{font-size:12px;white-space:nowrap;flex:none;margin-left:auto}
+#cancelPair{margin-top:0}
+.primary,.secondary,.link{width:100%;margin-top:12px;min-height:50px;font-weight:720;font-size:15px}
+.primary{background:var(--sun);text-transform:uppercase;min-height:58px}
+.link{background:none;min-height:44px;font-size:14px;margin-top:6px}
+.danger{text-decoration:underline}
+#error{margin:14px 0 0;padding:10px;border-radius:6px;color:var(--paper);background:#652333}
+#candidates p{margin:10px auto;font-size:14px}
+#info .secondary{margin:0 0 14px}
+#info details{border-top:1px dashed}
 #demo{margin-bottom:4px}
-#numTitle{font-size:21px}</style>
+#numTitle{font-size:21px}
+#toast{position:fixed;z-index:10;pointer-events:none;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--safeBottom));width:max-content;max-width:min(370px,92vw);font-size:14px;line-height:1.35;box-shadow:0 3px var(--ink);border:2px solid var(--ink);border-radius:9px;background:var(--paper);padding:13px 18px}
+.digits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:20px 0}
+.digits button{height:clamp(49px,8vh,70px);font-size:20px;font-weight:650}
+.digits button:nth-last-child(-n+3){font-size:14px}
+#pair{height:calc(100% - var(--safeTop));max-height:calc(100% - var(--safeTop));border:0;border-radius:0}
+#pair .bar{position:relative}
+#pair .bar .brand{display:none}
+#pair.entering .bar .brand{display:flex}
+#pair.entering .bar h2{display:none}
+#pair.entering #help,#pair.entering #demo,#pair.entering .small{display:none}
+#pair.entering #pairForm{display:flex;flex-direction:column;text-align:center}
+#pair.entering #pairButton{margin-top:clamp(22px,6vh,64px)}
+#pair.entering .link{margin-top:16px}
+#pair.entering label{display:block;margin:20px auto 10px;letter-spacing:.1em;font-size:12px;text-transform:uppercase}
+#pair.entering p{font-family:var(--mono);max-width:32ch;margin:12px auto;font-size:15px;line-height:1.35}
+#pair.entering h2{font-size:clamp(24px,6.7vw,30px)}
+.broadcast{margin:clamp(24px,7vh,90px) auto clamp(20px,5vh,60px);display:flex;align-items:center;justify-content:center;position:relative}
+.broadcast .sprite{width:clamp(90px,calc(var(--usable)*.185),175px);transform:rotate(-6deg)}
+.waves{position:absolute;height:105%;width:100%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.codeInput{display:block;position:relative;width:100%;max-width:370px;margin:auto}
+.codeInput.four{max-width:258px}
+.codeInput input{font:700 27px var(--mono);position:absolute;inset:0;height:100%;opacity:0;margin:0}
+.cells{display:flex;gap:8px}
+.cells span{display:grid;place-items:center;flex:1;min-width:0;height:clamp(55px,8vh,78px);border:2px solid var(--ink);border-radius:7px;background:var(--paper);box-shadow:0 4px var(--ink);font-size:26px}
+.codeInput:focus-within span.next{background:var(--sun);outline:2px solid var(--ink);outline-offset:1px}
+.codeInput:focus-within span.filled{background:var(--sun)}
+@media(prefers-reduced-motion:reduce){button,.pad .sprite{transition:none}.eyes,.waves{animation:none}}
+</style>
 </head>
 <body>
 <main>
-  <header><h1><span id="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#ff7147"/>
-  <g stroke="#18181a" stroke-width="56" stroke-linecap="round" fill="none"><path d="M375 194L510 332L650 194M330 747L300 819M694 747L724 819"/></g>
-  <rect x="134" y="281" rx="154" width="756" height="508" fill="#18181a"/>
-  <path fill="none" stroke="#fff6e9" stroke-width="58" stroke-linecap="round" d="M372 457v62M652 457v62"/>
-  <path fill="none" stroke="#fff6e9" stroke-width="46" stroke-linecap="round" d="M436 601Q512 676 588 601"/>
-</svg></span>Telly</h1>
+  <header>
+    <h1 aria-label="Telly" data-brand></h1>
     <button id="about" aria-label="Help and privacy" aria-haspopup="dialog" data-icon="info"></button>
     <button class="power" aria-label="Power" data-key="Power" data-icon="power"></button>
   </header>
   <button id="device" aria-haspopup="dialog">
-    <span class="deviceGlyph" data-icon="tv"></span>
-    <span class="identity"><strong id="name">Connect your TV</strong><span id="status" aria-live="polite">Choose a TV on your Wi-Fi</span></span>
-    <span class="caret" data-icon="right"></span>
+    <span data-sprite></span>
+    <span class="identity"><strong id="name">Connect your TV</strong><span id="status" aria-live="polite">Tap to pair</span></span>
+    <span class="caret" data-icon="down"></span>
   </button>
-  <div class="pad" role="group" aria-label="Navigation">
-    <button aria-label="Up" data-key="Up" data-icon="up"></button>
-    <button aria-label="Left" data-key="Left" data-icon="left"></button>
-    <button aria-label="Right" data-key="Right" data-icon="right"></button>
-    <button aria-label="Down" data-key="Down" data-icon="down"></button>
-    <button aria-label="OK" data-key="Confirm">OK</button>
+  <div class="row navigation">
+    <div class="rocker">
+      <button aria-label="Volume up" data-key="VolumeUp" data-icon="plus"></button>
+      <span>Vol</span>
+      <button aria-label="Volume down" data-key="VolumeDown" data-icon="minus"></button>
+    </div>
+    <div class="pad" role="group" aria-label="Navigation touchpad">
+      <button aria-label="OK. Swipe to move or tap to select" data-key="Confirm">
+        <span data-sprite></span>
+        <span class="hint full">Swipe · Tap to select</span><span class="hint short">Swipe · Tap OK</span>
+      </button>
+      <button class="arrow" aria-label="Up" data-key="Up" data-icon="up"></button>
+      <button class="arrow" aria-label="Left" data-key="Left" data-icon="left"></button>
+      <button class="arrow" aria-label="Right" data-key="Right" data-icon="right"></button>
+      <button class="arrow" aria-label="Down" data-key="Down" data-icon="down"></button>
+    </div>
+    <div class="rocker">
+      <button aria-label="Channel up" data-key="ChannelUp" data-icon="up"></button>
+      <span>Ch</span>
+      <button aria-label="Channel down" data-key="ChannelDown" data-icon="down"></button>
+    </div>
+  </div>
+  <div class="row playback" role="group" aria-label="Playback">
+    <button class="key" aria-label="Rewind" data-key="Rewind" data-icon="rewind"></button>
+    <button class="key primaryKey" aria-label="Play or pause" data-key="PlayPause" data-icon="toggle">Play/Pause</button>
+    <div class="key primaryKey split" hidden>
+      <button aria-label="Play" data-key="Play" data-icon="play">Play</button>
+      <button aria-label="Pause" data-key="Pause" data-icon="pause">Pause</button>
+    </div>
+    <button class="key" aria-label="Fast forward" data-key="Forward" data-icon="forward"></button>
   </div>
   <div class="row shortcuts">
-    <button data-key="Return" data-icon="back">Back</button>
-    <button data-key="Home" data-icon="home">Home</button>
+    <button class="key" data-key="Return" data-icon="back">Back</button>
+    <button class="key" data-key="Home" data-icon="home">Home</button>
+    <button class="key" data-key="Mute" data-icon="mute">Mute</button>
+    <button class="key" id="more" aria-label="Number pad and more" aria-haspopup="dialog" data-icon="more">More</button>
+    <button class="key" data-key="ControlCenter" data-icon="control" aria-label="Control Center" hidden>Control</button>
+    <button class="key" id="appleGuide" data-key="Guide" data-icon="guide" hidden>Guide</button>
+  </div>
+  <footer>
     <button data-key="Input" data-icon="input">Input</button>
-    <button data-key="ControlCenter" data-icon="control" aria-label="Control Center" hidden>Control</button>
-  </div>
-  <div class="row lower">
-    <div class="rocker"><button aria-label="Volume up" data-key="VolumeUp" data-icon="plus"></button><span>Vol</span><button aria-label="Volume down" data-key="VolumeDown" data-icon="minus"></button></div>
-    <div class="center">
-      <button aria-label="Mute" data-key="Mute" data-icon="mute"></button>
-      <button aria-label="Play or pause" data-key="PlayPause" data-icon="toggle" hidden></button>
-      <button aria-label="Guide" data-key="Guide" data-icon="guide" hidden></button>
-      <button id="more" aria-label="Number pad and more" aria-haspopup="dialog">123</button>
-    </div>
-    <div class="rocker"><button aria-label="Channel up" data-key="ChannelUp" data-icon="up"></button><span>Ch</span><button aria-label="Channel down" data-key="ChannelDown" data-icon="down"></button></div>
-  </div>
-  <div class="playback" role="group" aria-label="Playback">
-    <button aria-label="Rewind" data-key="Rewind" data-icon="rewind"></button>
-    <button aria-label="Play" data-key="Play" data-icon="play"></button>
-    <button aria-label="Pause" data-key="Pause" data-icon="pause"></button>
-    <button aria-label="Fast forward" data-key="Forward" data-icon="forward"></button>
-  </div>
+    <button id="switchTV" data-icon="tv" aria-haspopup="dialog" hidden>My TVs</button>
+    <span aria-hidden="true" class="ascii">[•‿•]</span>
+    <button id="helpButton" data-icon="info" aria-haspopup="dialog" hidden>Help</button>
+    <button id="quickGuide" data-key="Guide" data-icon="guide">Guide</button>
+  </footer>
 </main>
 <dialog id="pair" aria-labelledby="title">
-  <div class="bar"><h2 id="title">Connect your TV</h2><button aria-label="Close" class="close" data-icon="close"></button></div>
+  <div class="bar"><h2 id="title">Connect your TV</h2><span class="brand" data-brand aria-hidden="true"></span><button aria-label="Close" class="close" data-icon="close"></button></div>
   <div id="saved" hidden>
     <p id="savedDetails"></p>
     <div id="savedTVs"></div>
@@ -211,19 +309,33 @@ details p,.small{font-size:13px;color:var(--soft);margin:0 0 10px}
         <p class="small">Use the key in the TV’s IP control settings. Keep your Wi-Fi password private.</p>
       </div>
     </div>
+    <div id="pairIntro" hidden>
+      <div class="broadcast" aria-hidden="true">
+        <svg class="waves" viewBox="0 0 260 128" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path d="M53 52q-13 15 0 30m154-30q13 15 0 30M36 40q-23 26 0 54m188-54q23 26 0 54M20 28q-34 39 0 78m220-78q34 39 0 78"/>
+        </svg>
+        <span data-sprite></span>
+      </div>
+      <h2 id="challenge">Enter TV code</h2>
+    </div>
     <div id="codeStep" hidden>
-      <p>Enter the six characters shown on your TV. Use the letters A–F and numbers 0–9.</p>
+      <p>Type the six characters shown on your TV. Use A–F and 0–9.</p>
       <label for="tvCode">Google TV code</label>
-      <input id="tvCode" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="••••••">
-      <button type="button" id="retryGoogle" class="link">Return to setup</button>
+      <div class="codeInput">
+        <div class="cells" aria-hidden="true"></div>
+        <input id="tvCode" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      </div>
     </div>
     <div id="pinStep" hidden>
       <p id="pinHelp">Enter the four digits shown on the TV.</p>
       <label for="pin">TV PIN</label>
-      <input id="pin" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="••••" maxlength="4">
-      <button type="button" id="restart" class="link">No PIN? Return to setup</button>
+      <div class="codeInput four">
+        <div class="cells" aria-hidden="true"></div>
+        <input id="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4">
+      </div>
     </div>
     <button class="primary" type="submit" id="pairButton">Request Google TV code</button>
+    <button type="button" id="restart" class="link" hidden>Return to setup</button>
     <button class="link" type="button" id="cancelPair" hidden>Cancel pairing</button>
   </form>
   <p role="alert" id="error" hidden></p>
@@ -242,7 +354,8 @@ details p,.small{font-size:13px;color:var(--soft);margin:0 0 10px}
   <button class="secondary" id="tryDemo">Try without a TV</button>
   <details>
     <summary>Using the remote</summary>
-    <p>Tap the TV bar to pair, switch TVs, reconnect or forget the current TV. Hold an arrow, volume or channel button to repeat. Tap 123 for the keypad. On Apple TV, use Control for Control Center and the playback buttons to skip ten seconds. Some keys depend on the TV and app.</p>
+    <p>Swipe the touchpad to move one step. Tap to select. Tap an arrow for a precise move or hold it to repeat. You can also hold the volume and channel keys.</p>
+    <p>Tap the TV display to pair, switch TVs, reconnect or forget the current TV. More opens the keypad. On Apple TV, Control opens Control Center and the rewind and forward buttons skip ten seconds. TVs with separate play and pause commands show a split yellow key.</p>
     <p>Power from standby requires network access while the TV sleeps. Some TVs need Remote Start enabled or a press of the physical power button.</p>
     <p>In the demo, the TV bar displays simulated changes. Tap it to leave the demo. Your pairing stays saved.</p>
   </details>
@@ -267,7 +380,6 @@ details p,.small{font-size:13px;color:var(--soft);margin:0 0 10px}
   </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
-<script></script>
 <script>// Sony ScalarWebAPI registration and IRCC over HTTP. These are wire values,
 // not an IR transmitter; getRemoteControllerInfo takes precedence when present.
 'use strict';
@@ -415,27 +527,40 @@ class Sony {
 if(typeof module!=='undefined')module.exports={Sony,validHost};</script>
 <script>'use strict';
 const $=id=>document.getElementById(id);
+const pad=document.querySelector('.pad');
+// Draw the same little bitmap TV in the header, display, touchpad and pairing prompt.
+const sprite='<svg class="sprite" aria-hidden="true" viewBox="0 0 24 21" fill="currentColor" shape-rendering="crispEdges">'+
+  '<path d="M6 0h2v1h1v1h1v1h1v1h2V3h1V2h1V1h1V0h2v2h-2v1h-1v1h-1v1h-4V4H9V3H8V2H6Z"/>'+
+  '<path d="M3 4h18v1h1v1h1v10h-1v1h-1v1h-3v1h1v2h-2v-1h-1v-2H8v2H7v1H5v-2h1v-1H3v-1H2v-1H1V6h1V5h1Z"/>'+
+  '<g fill="var(--face,#ff8236)"><path class="eyes" d="M6 9h2v4H6zm10 0h2v4h-2z"/>'+
+  '<path d="M9 13h1v1h4v-1h1v1h-1v1h-4v-1H9z"/></g></svg>';
+const wordmark='<svg class="word" aria-hidden="true" viewBox="0 0 32 7" fill="currentColor">'+
+  '<path d="M0 0h6v2H4v5H2V2H0zM7 0h5v2H9v1h3v1H9v1h3v2H7zM13 0h2v5h3v2h-5zM19 0h2v5h3v2h-5zM25 0h2v2h3V0h2v3h-1v1h-1v3h-3V4h-1V3h-1Z"/></svg>';
+for(const el of document.querySelectorAll('[data-brand]'))el.innerHTML=sprite+wordmark;
+for(const el of document.querySelectorAll('[data-sprite]'))el.outerHTML=sprite;
 const icons={
   info:'M12 11v6 M12 7v.25 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
   power:'M12 2v10 M6.5 5a9 9 0 1 0 11 0',
   tv:'M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2 M8 21h8 M12 18v3',
   left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',
-  back:'M4 10h10a6 6 0 0 1 0 12h-3 M9 4l-6 6 6 6',
+  back:'M9 5l-6 6 6 6M4 11h10c4.4 0 7 2.3 7 6.2V19',
+  more:'M4 12h.01M12 12h.01M20 12h.01',
   home:'M3.5 10 12 3l8.5 7v9a2 2 0 0 1-2 2H15v-7H9v7H5.5a2 2 0 0 1-2-2Z',
   input:'M4 7V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2 M2 12h13 M10 7l5 5-5 5',
   control:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
-  toggle:'M4 5v14l10-7zM17 5v14m4-14v14',
+  toggle:'M1 4h3v2h3v2h3v2h3v4h-3v2H7v2H4v2H1zM15 4h3v16h-3zM20 4h3v16h-3z',
   guide:'M4 5h16v14H4zM4 10h16M4 15h16M10 10v5M15 15v4',
   mute:'M2 9h4l6-5v16l-6-5H2Z M16 9l6 6m0-6-6 6',
   plus:'M12 4v16M4 12h16',minus:'M4 12h16',close:'M6 6l12 12M6 18 18 6',
   play:'M7 5Q7 3 9 4L21 11Q22.5 12 21 13L9 20Q7 21 7 19Z',
-  pause:'M6 4h4v16H6zM14 4h4v16h-4z',forward:'M2 5v14l10-7zM12 5v14l10-7z',
-  rewind:'M22 5v14l-10-7zM12 5v14L2 12z'
+  pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+  rewind:'M10 4v16H7v-2H5v-2H3v-2H1v-4h2V8h2V6h2V4zM21 4v16h-3v-2h-2v-2h-2v-2h-2v-4h2V8h2V6h2V4z'
 };
 for(const el of document.querySelectorAll('[data-icon]')){
   const k=el.dataset.icon;
-  const solid=['play','pause','forward','rewind'].includes(k);
-  el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(solid?1:1.9)+'" fill="'+(solid?'currentColor':'none')+'"><path d="'+icons[k]+'"/></svg>');
+  const solid=['play','pause','forward','rewind','toggle'].includes(k);
+  const path=k==='forward'?icons.rewind:icons[k];
+  el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(solid?0:2)+'" fill="'+(solid?'currentColor':'none')+'"><path d="'+path+'"/></svg>');
 }
 
 const wk=window.webkit?.messageHandlers?.remote;
@@ -457,23 +582,29 @@ function toggleDemo(){
     $('device').classList.remove('demo');
     $('device').removeAttribute('aria-label');
     updateButtons();if(session)checkSession();
-    else status('Choose a TV on your Wi-Fi');
+    else status('Tap to pair');
     return;
   }
-  demoState={volume:20,channel:5,muted:false,power:true,digits:'',input:0};
+  demoState={volume:20,channel:5,muted:false,power:true,playing:true,digits:'',input:0};
   updateButtons();$('tryDemo').textContent='Leave demo';
   $('device').classList.add('demo');
   $('device').setAttribute('aria-label','Leave demo and return to TV setup');
-  $('name').textContent='Demo TV · Tap to exit';
+  $('name').textContent='Demo TV';
   $('status').dataset.live='no';
-  $('status').textContent='Try a button below';
+  $('status').textContent='Tap here to exit';
 }
 function demoPress(key){
   const d=demoState,light=$('status');
-  if(key==='Power')d.power=!d.power;
+  if(key==='Power'){
+    d.power=!d.power;
+    pad.classList.toggle('sleep',!d.power);
+    $('device').classList.toggle('sleep',!d.power);
+  }
   if(!d.power){light.textContent='Off · Tap power to turn on';return;}
   let result={Power:'On',Return:'Back',Confirm:'OK',Forward:'Fast forward',Subtitle:'Captions'}[key]||key;
-  if(key.startsWith('Volume')){
+  if(key==='PlayPause'){
+    d.playing=!d.playing;result=d.playing?'Playing':'Paused';
+  }else if(key.startsWith('Volume')){
     d.volume=Math.max(0,Math.min(100,d.volume+(key==='VolumeUp'?1:-1)));
     d.muted=false;result='Volume '+d.volume;
   }else if(key==='Mute'){
@@ -506,17 +637,28 @@ function showError(s=''){
 }
 function updateButtons(){
   const brand=demoState?null:session?.brand,apple=brand==='apple';
-  for(const key of ['ControlCenter','PlayPause','Guide','Input','Mute']){
+  for(const key of ['ControlCenter','Input','Mute']){
     document.querySelector('main [data-key="'+key+'"]').hidden=['Input','Mute'].includes(key)?apple:!apple;
   }
   $('more').hidden=apple;
+  // Only offer a single toggle on protocols that support it. A guessed state
+  // quickly gets out of sync with other remotes and video apps.
+  const toggle=demoState||!session||session.fingerprint||apple||brand==='philips';
+  document.querySelector('[data-key=PlayPause]').hidden=!toggle;
+  document.querySelector('.split').hidden=!!toggle;
+  for(const id of ['appleGuide','switchTV','helpButton'])$(id).hidden=!apple;
   const info=brand==='vizio'||brand==='philips';
+  $('quickGuide').hidden=apple;
+  $('quickGuide').dataset.key=info?'Display':'Guide';
+  $('quickGuide').lastChild.textContent=info?'Info':'Guide';
   for(const [key,hidden] of Object.entries({Display:!info,Guide:info,Dot:brand==='panasonic',Exit:brand!=='panasonic'})){
     keypad.querySelector('[data-key="'+key+'"]').hidden=hidden;
   }
 }
 function status(text,live=false){
   updateButtons();
+  pad.classList.remove('sleep');
+  $('device').classList.remove('sleep');
   $('name').textContent=details?.model||'Connect your TV';
   $('status').textContent=text;
   $('status').dataset.live=live?'yes':'no';
@@ -542,16 +684,42 @@ async function brandAction(op,brand,host,extra={}){
   try{return await platform({op,brand,host,...extra});}
   catch(err){throw problem('brand',err?.message||'Could not connect. Check the TV and Wi-Fi.');}
 }
+// Each code uses a single real input for typing, paste, and VoiceOver.
+function paintCode(input){
+  const cells=input.previousElementSibling;
+  if(!cells.children.length){
+    for(let i=0;i<input.maxLength;i++)cells.append(document.createElement('span'));
+  }
+  Array.from(cells.children).forEach((cell,i)=>{
+    cell.textContent=input.value[i]||'·';
+    cell.classList.toggle('next',i===(input.selectionStart??input.value.length));
+    cell.classList.toggle('filled',i>=input.selectionStart&&i<input.selectionEnd);
+  });
+}
+function clearCodes(){
+  for(const input of [$('tvCode'),$('pin')]){
+    input.value='';paintCode(input);
+  }
+}
+document.addEventListener('selectionchange',()=>{
+  const active=document.activeElement;
+  if(active===$('tvCode')||active===$('pin'))paintCode(active);
+});
 function setPhase(step){
   if(phase==='code'&&step!=='code')platform({op:'tvCancel'}).catch(()=>{});
   if(phase==='pin'&&pinBrand)platform({op:'brandCancel'}).catch(()=>{});
   const entering=step==='pin'||step==='code';
-  $('tvCode').value='';$('codeStep').hidden=step!=='code';
+  clearCodes();
+  pairDialog.classList.toggle('entering',entering);
+  pairDialog.setAttribute('aria-labelledby',entering?'challenge':'title');
+  $('challenge').textContent=step==='pin'?'Enter TV PIN':'Enter TV code';
+  $('codeStep').hidden=step!=='code';
+  $('pairIntro').hidden=$('restart').hidden=!entering;
   phase=step;
   $('title').textContent=entering?'Pair with your TV':'Connect your TV';
   $('setup').hidden=entering;$('pinStep').hidden=step!=='pin';$('keyStep').hidden=step!=='key';
   $('saved').hidden=!session||entering;
-  $('pin').value='';$('key').value='';
+  $('key').value='';
   $('pairButton').textContent=entering?'Pair TV':systems[step][0];
   if(!entering){
     pinBrand='';
@@ -645,9 +813,9 @@ async function finishPairing(candidate){
   session=candidate;details=info;version++;
   status('Connected',true);pairDialog.close();
 }
-$('device').onclick=showPair;
+$('device').onclick=$('switchTV').onclick=showPair;
 $('demo').onclick=$('tryDemo').onclick=toggleDemo;
-$('about').onclick=()=>{$('info').showModal();$('info').scrollTop=0;};
+$('about').onclick=$('helpButton').onclick=()=>{$('info').showModal();$('info').scrollTop=0;};
 $('more').onclick=()=>{
   if(!session&&!demoState)return showPair();
   $('numTitle').textContent=demoState?'Demo keypad':'Keypad';
@@ -662,10 +830,9 @@ for(const button of document.querySelectorAll('[data-tv]')){
   button.onclick=()=>setPhase(button.dataset.tv==='legacy'?$('legacy').value:button.dataset.tv);
 }
 $('legacy').onchange=()=>setPhase($('legacy').value);
-$('retryGoogle').onclick=()=>setPhase('google');
-$('restart').onclick=()=>setPhase(pinBrand||'request');
-$('tvCode').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^0-9A-F]/g,'');showError();};
-$('pin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');showError();};
+$('restart').onclick=()=>setPhase(phase==='code'?'google':pinBrand||'request');
+$('tvCode').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^0-9A-F]/g,'');paintCode(e.target);showError();};
+$('pin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');paintCode(e.target);showError();};
 $('cancelPair').onclick=()=>{
   action++;$('cancelPair').hidden=true;
   if(pinBrand){setPhase(pinBrand);return;}
@@ -674,7 +841,7 @@ $('cancelPair').onclick=()=>{
 pairDialog.onclose=()=>{
   if(phase==='code')platform({op:'tvCancel'}).catch(()=>{});
   if(phase==='pin'&&pinBrand)platform({op:'brandCancel'}).catch(()=>{});
-  phase='';pinBrand='';$('tvCode').value='';$('pin').value='';$('key').value='';
+  phase='';pinBrand='';clearCodes();$('key').value='';
 };
 $('credits').ontoggle=async()=>{
   if(!$('credits').open||$('licenseText').textContent)return;
@@ -696,7 +863,7 @@ $('pairForm').onsubmit=e=>{
       const port=Number($('port').value||49153);
       if(brand==='apple'&&(!Number.isInteger(port)||port<1024||port>65535))throw problem('port','Check the Companion port or find nearby TVs again.');
       const attempt=++action;
-      $('pin').value='';$('cancelPair').hidden=false;
+      clearCodes();$('cancelPair').hidden=false;
       let result;
       try{
         result=await brandAction(phase==='pin'?'brandFinish':'brandStart',brand,host,{port,code});
@@ -715,7 +882,7 @@ $('pairForm').onsubmit=e=>{
     if(phase==='code'){
       const code=$('tvCode').value.trim().toUpperCase();
       if(!/^[A-F0-9]{6}$/.test(code))throw problem('code','Enter all six characters shown on the TV.');
-      $('tvCode').value='';
+      clearCodes();
       const info=await google('tvCode',host,{code});
       const candidate={host,fingerprint:info.fingerprint};
       await platform({op:'save',value:{session:candidate,model:info.model,id:clientID}});
@@ -744,7 +911,7 @@ $('forget').onclick=()=>{
   work(async()=>{
     restore(await platform({op:'clear'}));
     $('ip').value='';$('saved').hidden=true;queue=[];setPhase('google');
-    pairDialog.close();if(session)await checkSession();else status('Choose a TV on your Wi-Fi');
+    pairDialog.close();if(session)await checkSession();else status('Tap to pair');
   },'Forgetting…');
 };
 async function checkSession(port){
@@ -819,24 +986,86 @@ async function press(key,repeating=false){
     }
   }finally{sending=false;}
 }
+let gesture=null,highlightID;
 function stopHold(){
   clearTimeout(holdID);
   pointer?.classList.remove('pressed');
   pointer=null;
+  gesture=null;
+  pad.classList.remove('tracking');
+}
+function startRepeat(button){
+  pointer=button;
+  button.classList.add('pressed');
+  repeatCount=0;
+  holdID=setTimeout(function repeat(){
+    if(pointer!==button||++repeatCount>20)return stopHold();
+    press(button.dataset.key,true);holdID=setTimeout(repeat,175);
+  },470);
+}
+
+// The whole surface accepts swipes, including gestures that start on an arrow.
+// Delay an arrow tap until release or the hold threshold so it can't also swipe.
+const swipeThreshold=16;
+pad.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  const button=e.target.closest('[data-key]');
+  if(!button)return;
+  e.preventDefault();
+  stopHold();
+  pad.setPointerCapture(e.pointerId);
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,button,moved:false};
+  pad.style.setProperty('--dx','0px');pad.style.setProperty('--dy','0px');
+  pad.classList.add('tracking');
+  if(button.dataset.key!=='Confirm')startRepeat(button);
+  else repeatCount=0;
+});
+pad.addEventListener('pointermove',e=>{
+  if(gesture?.id!==e.pointerId||repeatCount)return;
+  const x=e.clientX-gesture.x,y=e.clientY-gesture.y;
+  if(!gesture.moved&&Math.max(Math.abs(x),Math.abs(y))>=swipeThreshold){
+    gesture.moved=true;
+    clearTimeout(holdID);
+    pointer?.classList.remove('pressed');
+  }
+  const offset=value=>Math.max(-25,Math.min(25,value*.5))+'px';
+  pad.style.setProperty('--dx',offset(x));pad.style.setProperty('--dy',offset(y));
+});
+pad.addEventListener('pointerup',e=>{
+  if(gesture?.id!==e.pointerId)return;
+  const {x,y,button,moved}=gesture;
+  stopHold();
+  if(repeatCount)return;
+  const dx=e.clientX-x,dy=e.clientY-y;
+  let key=button.dataset.key;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>=swipeThreshold){
+    key=Math.abs(dx)>Math.abs(dy)?(dx>0?'Right':'Left'):(dy>0?'Down':'Up');
+  }else if(moved)return; // Returning to the starting point cancels a drag.
+  clearTimeout(highlightID);
+  for(const item of pad.querySelectorAll('.arrow'))item.classList.remove('pressed');
+  const target=pad.querySelector('[data-key="'+key+'"]');
+  target.classList.add('pressed');
+  pad.classList.toggle('hit',key==='Confirm');
+  highlightID=setTimeout(()=>{target.classList.remove('pressed');pad.classList.remove('hit');},135);
+  press(key);
+});
+for(const event of ['lostpointercapture','pointercancel']){
+  pad.addEventListener(event,e=>{if(gesture?.id===e.pointerId)stopHold();});
 }
 for(const b of document.querySelectorAll('[data-key]')){
   const k=b.dataset.key;
-  const canRepeat=['Up','Down','Left','Right','VolumeUp','VolumeDown','ChannelUp','ChannelDown'].includes(k);
-  if(!canRepeat){b.onclick=()=>press(k);continue;}
+  if(pad.contains(b)){
+    // Keyboard and accessibility activations have no pointer sequence.
+    b.onclick=e=>{if(e.detail===0)press(k);};
+    continue;
+  }
+  const canRepeat=['VolumeUp','VolumeDown','ChannelUp','ChannelDown'].includes(k);
+  if(!canRepeat){b.onclick=()=>press(b.dataset.key);continue;}
   b.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
     if(!session&&!demoState)return showPair();
     b.setPointerCapture(e.pointerId);
-    stopHold();pointer=b;b.classList.add('pressed');repeatCount=0;press(k);
-    holdID=setTimeout(function repeat(){
-      if(pointer!==b||++repeatCount>20)return stopHold();
-      press(k,true);holdID=setTimeout(repeat,175);
-    },470);
+    stopHold();startRepeat(b);press(k);
   });
   for(const event of ['lostpointercapture','pointercancel','pointerup'])b.addEventListener(event,()=>{if(pointer===b)stopHold();});
   b.addEventListener('click',e=>{if(!e.detail)press(k);});

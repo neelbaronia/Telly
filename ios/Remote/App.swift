@@ -19,7 +19,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 final class RemoteViewController: UIViewController, WKNavigationDelegate {
     private let page = Bundle.main.url(forResource: "remote", withExtension: "html")
-    private let background = UIColor(red: 16/255, green: 18/255, blue: 22/255, alpha: 1)
+    private let background = UIColor(red: 1, green: 130/255, blue: 54/255, alpha: 1)
     private weak var currentBrowser: WKWebView?
 
     override func viewDidLoad() {
@@ -99,8 +99,8 @@ final class RemoteViewController: UIViewController, WKNavigationDelegate {
         label.adjustsFontForContentSizeCategory = true
         var style = UIButton.Configuration.filled()
         style.title = "Try again"
-        style.baseBackgroundColor = UIColor(red: 1, green: 113/255, blue: 71/255, alpha: 1)
-        style.baseForegroundColor = background
+        style.baseBackgroundColor = UIColor(red: 38/255, green: 23/255, blue: 42/255, alpha: 1)
+        style.baseForegroundColor = UIColor(red: 1, green: 240/255, blue: 207/255, alpha: 1)
         style.buttonSize = .large
         let retry = UIButton(configuration: style)
         retry.addTarget(self, action: #selector(openRemote), for: .touchUpInside)

@@ -48,6 +48,8 @@ struct CoreTests {
         let input = try TVMessages.key("Input")
         let back = try TVMessages.key("Return")
         precondition(input == Data([82,5,8,178,1,16,3]) && back == Data([82,4,8,4,16,3]))
+        let toggle = try TVMessages.key("PlayPause")
+        precondition(toggle == Data([82,4,8,85,16,3]))
         var buffer = TVMessages.frame(input).prefix(3)
         let incomplete = try TVMessages.takeFrame(&buffer)
         precondition(incomplete == nil && buffer.count == 3)

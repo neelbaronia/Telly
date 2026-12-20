@@ -43,7 +43,7 @@ enum TVMessages {
         "Up": 19, "Down": 20, "Left": 21, "Right": 22, "Confirm": 23,
         "VolumeUp": 24, "VolumeDown": 25, "Mute": 164,
         "ChannelUp": 166, "ChannelDown": 167, "Display": 165,
-        "Rewind": 89, "Forward": 90, "Play": 126, "Pause": 127,
+        "Rewind": 89, "Forward": 90, "PlayPause": 85, "Play": 126, "Pause": 127,
         "Menu": 82, "Guide": 172, "Subtitle": 175, "Dot": 56,
         "Num0": 7, "Num1": 8, "Num2": 9, "Num3": 10, "Num4": 11,
         "Num5": 12, "Num6": 13, "Num7": 14, "Num8": 15, "Num9": 16

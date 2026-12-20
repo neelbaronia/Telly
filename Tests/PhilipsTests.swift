@@ -61,7 +61,8 @@ struct PhilipsTests {
             "Home": "Home", "Menu": "Options", "Return": "Back", "Input": "Source", "Display": "Info",
             "Up": "CursorUp", "Down": "CursorDown", "Left": "CursorLeft", "Right": "CursorRight",
             "Confirm": "Confirm", "ChannelUp": "ChannelStepUp", "ChannelDown": "ChannelStepDown",
-            "Play": "PlayPause", "Pause": "Pause", "Rewind": "Rewind", "Forward": "FastForward",
+            "PlayPause": "PlayPause", "Play": "PlayPause", "Pause": "Pause",
+            "Rewind": "Rewind", "Forward": "FastForward",
             "Subtitle": "Subtitle", "Dot": "Dot"
         ]
         for digit in 0...9 { keys["Num\(digit)"] = "Digit\(digit)" }

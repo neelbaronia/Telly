@@ -1,6 +1,6 @@
 # Telly
 
-An iPhone remote for the TVs on your Wi-Fi. Switch between saved TVs, hold the volume and navigation buttons to repeat, and control playback from a single screen. No account or cloud relay.
+An iPhone remote for the TVs on your Wi-Fi. Swipe to navigate, tap to select, and control playback from a single screen. No account or cloud relay.
 
 **[Download the Xcode source](https://github.com/neelbaronia/Telly/archive/refs/heads/main.zip)** · [Setup and troubleshooting](https://neelbaronia.github.io/Telly/) · [Report a compatibility issue](https://github.com/neelbaronia/Telly/issues)
 
@@ -44,6 +44,12 @@ PRODUCT_BUNDLE_IDENTIFIER = com.example.your-unique-telly
 ```
 
 Tap the TV bar to switch saved devices, check the connection, or forget the active TV. Re-pair if the TV’s address changes. To try the controls offline, tap the information button and choose **Try without a TV**.
+
+## Use the remote
+
+- Swipe anywhere on the touchpad to move one step. Tap the middle to select, tap an edge arrow for precision, or hold an arrow to repeat.
+- Hold either end of the volume and channel rockers to repeat. Tap **More** for the number pad on supported TVs.
+- The yellow button toggles playback on Google TV, Apple TV and Philips jointSPACE. Other remotes use separate Play and Pause halves.
 
 ## Privacy
 
