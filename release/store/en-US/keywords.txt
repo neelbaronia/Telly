@@ -1,1 +1,1 @@
-television,controller,volume,channel,keypad,buttons,playback,network,home,smart,mute,wireless
+universal,wifi,controller,television,clicker,touchpad,volume,channel,mute,keypad,wireless,playback

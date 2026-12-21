@@ -1,17 +1,33 @@
-Control compatible TVs from one iPhone. Swipe the touchpad to move, tap to select, or hold an arrow to keep moving. Volume, channel and playback controls are right beside the pad. Tap the TV bar to switch rooms without pairing again.
+Turn your iPhone into a remote for your smart TV. Swipe to find a show, tap to select it and hit the big yellow button to play or pause.
 
-Get connected
+Every control is included. There are no ads, subscriptions or in-app purchases.
 
-Join the same home network as your TV, choose Find nearby TVs or enter its local address, then follow the instructions on screen. Some TVs require you to approve Telly with the original remote. Use Try without a TV to explore the controls first.
+Will it work with my TV?
 
-Choose your TV system
+Telly works over your home Wi-Fi. Check the software your TV runs, especially if the same brand offers several TV systems.
 
-Telly includes controls for Google TV and Android TV with Remote Service v2, Apple TV boxes with Companion Link, Samsung Tizen with secure local control, LG webOS with secure second-screen control, and VIZIO SmartCast. Selected older Sony BRAVIA, Philips jointSPACE v1 and Panasonic VIERA models offer local IP control under Other TVs.
+• Google TV and Android TV, including compatible Sony BRAVIA, TCL, Hisense and Philips models with Android TV Remote Service v2
+• Apple TV boxes with Companion Link
+• Samsung Tizen and LG webOS TVs with secure local remote control enabled
+• VIZIO SmartCast TVs with local control
+• Select older Sony BRAVIA, Philips jointSPACE v1 and Panasonic VIERA models
 
-Compatibility varies by model, firmware and app. Seeing a TV in discovery does not guarantee remote control. Some devices can only be turned off over Wi-Fi. Roku OS, Fire TV, VIDAA and Titan OS are unsupported.
+Roku OS, Fire TV, VIDAA and Titan OS are currently unsupported. Available controls vary by TV, software and active app. Some TVs can turn off over Wi-Fi but need a physical button to wake up.
 
-Privacy
+How to connect
 
-No account, ads or analytics. Telly sends commands directly to your local TV and saves pairing details in your iPhone’s Keychain. Use trusted networks, especially with legacy controls that use unencrypted HTTP.
+1. Turn on your TV and connect your iPhone to the same home network.
+2. Tap Connect your TV, then Find nearby TVs. Allow Local Network access when prompted.
+3. Choose your TV and follow the pairing instructions. Some models require the original remote to approve the connection.
+
+If your TV doesn’t appear, choose its system and enter its local IP address. To try the controls before pairing, tap the information button and choose Try without a TV.
+
+One remote for multiple rooms
+
+Tap the TV bar to switch between saved TVs. Hold an arrow to scroll through a long list, adjust the volume beside the touchpad or open More for the number pad on supported TVs.
+
+Private by design
+
+Your iPhone sends commands directly to the TV. Pairing details stay in your iPhone’s Keychain. Telly has no account system or analytics. Use a trusted network, especially with older TVs that use unencrypted connections.
 
 Telly is independent of the manufacturers named here.

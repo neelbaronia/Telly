@@ -240,10 +240,10 @@
             buildSettings = {
                 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
                 CODE_SIGN_STYLE = Automatic;
-                CURRENT_PROJECT_VERSION = 2;
+                CURRENT_PROJECT_VERSION = 4;
                 GENERATE_INFOPLIST_FILE = NO;
                 INFOPLIST_FILE = Remote/Info.plist;
-                MARKETING_VERSION = 1.0;
+                MARKETING_VERSION = 1.0.1;
                 PRODUCT_NAME = "$(TARGET_NAME)";
                 SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
                 SUPPORTS_MACCATALYST = NO;
@@ -257,10 +257,10 @@
             buildSettings = {
                 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
                 CODE_SIGN_STYLE = Automatic;
-                CURRENT_PROJECT_VERSION = 2;
+                CURRENT_PROJECT_VERSION = 4;
                 GENERATE_INFOPLIST_FILE = NO;
                 INFOPLIST_FILE = Remote/Info.plist;
-                MARKETING_VERSION = 1.0;
+                MARKETING_VERSION = 1.0.1;
                 PRODUCT_NAME = "$(TARGET_NAME)";
                 SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
                 SUPPORTS_MACCATALYST = NO;

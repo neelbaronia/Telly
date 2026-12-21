@@ -84,10 +84,10 @@ if [[ $mode == guide ]]; then
     cat <<GUIDE
 
 Open https://appstoreconnect.apple.com/apps for team $team.
-If the app already exists, check its bundle ID. Otherwise choose + → New App.
+For Telly updates, verify the bundle ID on the existing record (6849915763).
+Only choose + → New App for a separate app with a unique name and SKU.
 
     Platform       iOS
-    Name           Telly Local TV Remote (if available)
     Language       English (U.S.)
     Bundle ID      $bundle
     SKU            TELLY-IOS-001 (if unused)

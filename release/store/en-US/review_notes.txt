@@ -1,7 +1,9 @@
-Telly is an independent remote for compatible devices on the same local network. No login or backend is required.
+Version 1.0.1 updates the App Store name, listing and screenshots. Remote functionality and data handling are unchanged from 1.0.
 
-Without hardware, tap the information button at the top of the remote and select Try without a TV. Volume, channel, playback, navigation and power show simulated changes in the status bar. Tap the demo TV bar to exit.
+Telly is an independent remote for compatible devices on the same local network. No sign-in, subscription or backend is required.
 
-With hardware, tap Connect your TV, allow Local Network access and choose Find nearby TVs or enter the local IPv4 address. Select the TV system. Google TV uses six characters. Apple TV uses the local Companion service via SwiftATV and a four-digit code. Samsung and LG prompt for approval on the TV. VIZIO uses a four-digit PIN. Other TVs offers Sony PIN or pre-shared key and explicitly enabled legacy Philips and Panasonic LAN controls.
+Without a TV, tap the information button at the top of the remote and select Try without a TV. Swipe the touchpad, tap to select, and use volume, channel, playback or power. The status bar shows simulated changes. Tap the demo TV bar to exit.
+
+With hardware, tap Connect your TV, allow Local Network access, and choose Find nearby TVs or enter the TV’s local IPv4 address. Select the TV system. Google TV uses six characters. Apple TV uses the local Companion service via SwiftATV and a four-digit code. Samsung and LG prompt for approval on the TV. VIZIO uses a four-digit PIN. Other TVs offers Sony PIN or pre-shared key and legacy Philips and Panasonic LAN controls. Supported commands depend on the TV and firmware.
 
 Tap the TV bar to switch saved devices, check the connection or forget the active TV. The information button opens the privacy policy and license notices. Telly uses a bundled offline interface with Swift networking, Bonjour and device-only Keychain storage.

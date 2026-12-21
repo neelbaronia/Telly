@@ -1,8 +1,8 @@
 # Telly
 
-An iPhone remote for the TVs on your Wi-Fi. Swipe to navigate, tap to select, and control playback from a single screen. No account or cloud relay.
+A free smart TV remote for iPhone. Swipe through menus, tap to select and control playback over your home Wi-Fi. No ads, subscriptions or account required.
 
-**[Download the Xcode source](https://github.com/neelbaronia/Telly/archive/refs/heads/main.zip)** · [Setup and troubleshooting](https://neelbaronia.github.io/Telly/) · [Report a compatibility issue](https://github.com/neelbaronia/Telly/issues)
+**[Download on the App Store](https://apps.apple.com/app/id6849915763)** · [Check compatibility](#which-tvs-work) · [Setup and troubleshooting](https://neelbaronia.github.io/Telly/#pair) · [Report a compatibility issue](https://github.com/neelbaronia/Telly/issues)
 
 <p>
   <img src="docs/remote.png" width="29%" alt="Telly remote with navigation, volume, channels and playback">
@@ -10,7 +10,7 @@ An iPhone remote for the TVs on your Wi-Fi. Swipe to navigate, tap to select, an
   <img src="docs/apple.png" width="29%" alt="Apple TV layout with Control Center, simulated connection">
 </p>
 
-These interface previews use simulated connections. This is a **source beta**. Installing on an iPhone requires Xcode and your own signing team. There is no public App Store or TestFlight download yet.
+Requires iOS 16 or later. The previews above use simulated connections. To explore the controls without pairing, tap the information button and choose **Try without a TV**.
 
 ## Which TVs work?
 
@@ -29,21 +29,13 @@ Check the operating system on the TV. Two sets with the same brand can require d
 
 **Hardware verified** on one Sony BRAVIA using Google TV, including saved pairing after an update and the Input and Back commands. Other paths need device testing. Some TVs require their original remote to approve the first connection. Input, channel, volume and standby support depend on the TV, receiver and active app. LG power sends standby only.
 
-Roku OS, Fire TV, Hisense VIDAA, Philips Titan OS and protected legacy protocols are outside this beta. [Roku restricts ECP commands from third-party mobile apps](https://developer.roku.com/dev/docs/external-control-api). [Amazon Matter Casting](https://www.developer.amazon.com/docs/fire-tv/overview-of-matter-casting) targets participating content apps. Telly does not ask users to enable developer debugging on their television.
+Roku OS, Fire TV, Hisense VIDAA, Philips Titan OS and protected legacy protocols are currently unsupported. [Roku restricts ECP commands from third-party mobile apps](https://developer.roku.com/dev/docs/external-control-api). [Amazon Matter Casting](https://www.developer.amazon.com/docs/fire-tv/overview-of-matter-casting) targets participating content apps. Telly does not ask users to enable developer debugging on their television.
 
-## Install
+## Pair your TV
 
-1. Download the ZIP above or clone this repository. Open **ios/Telly.xcodeproj** in Xcode with Swift 6.3 or later. Let Swift Package Manager resolve the pinned dependencies.
-2. Choose a unique app identifier and your development team. You can set them in the target’s **Signing & Capabilities** or create a private **ios/Local.xcconfig** as shown below.
-3. Connect your iPhone running iOS 16 or later, select it in Xcode and press Run. Follow iOS prompts for device trust and Developer Mode if needed.
-4. Join the TV’s home network. Tap **Connect your TV → Find nearby TVs** and allow Local Network access. Select the correct system and follow the prompt. If discovery misses a TV, enter its private IPv4 address.
-
-```xcconfig
-DEVELOPMENT_TEAM = YOUR_TEAM_ID
-PRODUCT_BUNDLE_IDENTIFIER = com.example.your-unique-telly
-```
-
-Tap the TV bar to switch saved devices, check the connection, or forget the active TV. Re-pair if the TV’s address changes. To try the controls offline, tap the information button and choose **Try without a TV**.
+1. Connect your iPhone and TV to the same trusted home network.
+2. Tap **Connect your TV → Find nearby TVs** in Telly and allow Local Network access. If discovery misses a TV, choose the system and enter its private IPv4 address.
+3. Follow the pairing prompt. Tap the TV bar to switch saved devices, check the connection or forget the active TV. Pair again if the TV’s address changes.
 
 ## Use the remote
 
@@ -54,6 +46,22 @@ Tap the TV bar to switch saved devices, check the connection, or forget the acti
 ## Privacy
 
 The bundled interface talks to native Swift adapters. Bonjour discovery runs on request. Pairings and the local Google TV identity use this device’s Keychain. Telly remembers one profile per local IP address. Use trusted networks, particularly with the legacy Sony, Philips and Panasonic HTTP controls. Avoid reusing a Sony TV key anywhere else. See the [privacy policy](https://neelbaronia.github.io/Telly/privacy.html).
+
+## Install
+
+[Get Telly on the App Store](https://apps.apple.com/app/id6849915763) for iPhone running iOS 16 or later.
+
+### Build from source
+
+1. [Download the source ZIP](https://github.com/neelbaronia/Telly/archive/refs/heads/main.zip) or clone this repository. Open **ios/Telly.xcodeproj** in Xcode with Swift 6.3 or later. Let Swift Package Manager resolve the pinned dependencies.
+2. Choose a unique app identifier and your development team. You can set them in the target’s **Signing & Capabilities** or create a private **ios/Local.xcconfig** as shown below.
+3. Connect your iPhone running iOS 16 or later, select it in Xcode and press Run. Follow iOS prompts for device trust and Developer Mode if needed.
+4. Follow the [pairing steps](#pair-your-tv).
+
+```xcconfig
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+PRODUCT_BUNDLE_IDENTIFIER = com.example.your-unique-telly
+```
 
 ## Development
 

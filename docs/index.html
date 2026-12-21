@@ -1,42 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Telly support</title>
-<link rel="stylesheet" href="site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free Smart TV Remote for iPhone | Telly</title>
+  <meta name="description" content="Control compatible Google TV, Android TV, Apple TV, Samsung, LG and VIZIO devices over Wi-Fi. Get Telly for iPhone free, with no ads, subscriptions or account.">
+  <link rel="canonical" href="https://neelbaronia.github.io/Telly/">
+  <meta name="theme-color" content="#ff8236">
+  <meta name="apple-itunes-app" content="app-id=6849915763">
+  <meta property="og:title" content="Telly · Free Smart TV Remote for iPhone">
+  <meta property="og:description" content="Swipe through menus, tap to select and hit play. No ads, subscriptions or account required.">
+  <meta property="og:url" content="https://neelbaronia.github.io/Telly/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://neelbaronia.github.io/Telly/app-icon.png">
+  <meta property="og:image:alt" content="Telly’s smiling TV icon">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header><a class="brand" href="index.html"><img src="icon.svg" alt="">Telly</a><nav aria-label="Help"><a aria-current="page" href="index.html">Support</a><a href="privacy.html">Privacy</a></nav></header>
-<main>
-<div class="intro">
-<div><h1>One remote for your TVs.</h1>
-<p class="lead">Connect your iPhone and TV to the same Wi-Fi network, then tap <strong>Connect your TV</strong> in Telly.</p>
-<a class="cta" href="#pair">How to pair</a>
-<p class="note">Need a hand? <a href="#help">Get help on GitHub</a></p></div>
-<img src="remote.png" alt="Telly on iPhone with a swipe pad, volume and channel rockers and a yellow play/pause button" width="393" height="852">
-</div>
-<h2 id="pair">How to pair</h2>
-<ol>
-<li>Turn on the TV and connect your iPhone to the same trusted home network.</li>
-<li>Tap <strong>Connect your TV → Find nearby TVs</strong> and allow Local Network access. You can also enter the local IP address from your TV’s network settings.</li>
-<li>Pick the TV system. Enter the on-screen code for Google TV, Apple TV or VIZIO. On Samsung or LG, approve the request on the TV. To switch later, tap the TV bar.</li>
-</ol>
-<p>To try the controls without pairing, tap the information button at the top of the remote and choose <strong>Try without a TV</strong>. Tap the Demo TV bar to exit.</p>
-<h2>Using the touchpad</h2>
-<p>Swipe in any direction to move one step, then tap the middle to select. Tap an arrow for a single move or hold it to keep going. The yellow playback key is split into Play and Pause on TVs that require separate commands.</p>
-<h2>Does my TV work?</h2>
-<p>Choose Google TV for Android TV models, including compatible Sony, TCL and Hisense sets. Other options include Apple TV boxes, Samsung Tizen, LG webOS and VIZIO SmartCast. Under Other TVs you’ll find older Sony IP, Philips jointSPACE v1 and Panasonic VIERA controls. <a href="https://github.com/neelbaronia/Telly#which-tvs-work">Check model requirements and testing status</a>.</p>
-<h2>I can’t find my TV</h2>
-<p>Check Settings → Privacy &amp; Security → Local Network on your iPhone. Guest Wi-Fi may isolate devices. Select the TV system manually if your TV doesn’t advertise its remote. If you see an Apple TV but cannot connect after it restarts, run Find nearby TVs again to refresh its port.</p>
-<h2>Some buttons don’t work</h2>
-<p>Button support depends on the TV, receiver and active app. Wake from standby requires a TV that keeps its network connection active. Some models require the physical power button.</p>
-<h2 id="help">Get help on GitHub</h2>
-<p><a href="https://github.com/neelbaronia/Telly/issues">Browse existing issues</a> or sign in to GitHub to <a href="https://github.com/neelbaronia/Telly/issues/new">open a support issue</a>. Include your TV model, software version and the step that failed. Issues are public. Leave out PINs, credentials, addresses and serial numbers.</p>
-<h2>Build from source</h2>
-<p>Developers can <a href="https://github.com/neelbaronia/Telly/archive/refs/heads/main.zip">download the source</a> and follow the <a href="https://github.com/neelbaronia/Telly#install">build instructions</a>. Building from source requires a Mac with Xcode.</p>
-</main>
-<footer><span>Independent software for iPhone.</span><a href="privacy.html">Privacy policy</a></footer>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./"><img src="brand.svg" alt="Telly" width="192" height="42"></a>
+      <a href="#pair">Setup</a>
+      <a href="#help">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="wrap hero">
+        <div class="pitch">
+          <p class="label">Free for iPhone · iOS 16+</p>
+          <h1>Your iPhone<br>is the remote.</h1>
+          <p class="lead">Control your smart TV over Wi‑Fi with Telly. Swipe through menus, tap to select and hit play.</p>
+          <p class="promise">No ads. No subscriptions. No account.</p>
+          <div class="actions">
+            <a class="cta" href="https://apps.apple.com/app/id6849915763">Download on the App Store<span aria-hidden="true">↗</span></a>
+            <a href="#compatibility">Check compatibility</a>
+          </div>
+        </div>
+        <div class="preview">
+          <img src="remote.png" alt="Telly’s swipe pad, volume and channel controls, and yellow play/pause key" width="393" height="852" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap section" id="compatibility">
+      <div>
+        <h2>Will it work <br>with my TV?</h2>
+        <p>Check the software in your TV’s settings. Two TVs from the same brand can run different systems.</p>
+        <a href="https://github.com/neelbaronia/Telly#which-tvs-work">Model requirements and testing</a>
+      </div>
+      <div>
+        <details>
+          <summary>Google TV and Android TV</summary>
+          <p>Choose <strong>Google TV</strong> for sets with Android TV Remote Service v2, including compatible Sony BRAVIA, TCL, Hisense and Philips models. Enter the six characters shown on your TV.</p>
+        </details>
+        <details>
+          <summary>Apple TV</summary>
+          <p>Choose <strong>Apple TV</strong> for a box with Companion Link and enter the four digits on the screen. A TV with AirPlay alone won’t work with this option.</p>
+        </details>
+        <details>
+          <summary>Samsung Tizen and LG webOS</summary>
+          <p>Choose <strong>Samsung</strong> or <strong>LG</strong> and approve the connection on your TV. Your set must support secure local remote control. On LG, enable LG Connect Apps if available.</p>
+        </details>
+        <details>
+          <summary>VIZIO SmartCast</summary>
+          <p>Choose <strong>VIZIO</strong> on a SmartCast TV with local control enabled. Enter the four-digit PIN displayed on your TV.</p>
+        </details>
+        <details>
+          <summary>Older Sony, Philips and Panasonic TVs</summary>
+          <p>Choose <strong>Other TVs</strong> for select Sony BRAVIA models with IP control, Philips jointSPACE v1 sets and Panasonic VIERA sets with TV Remote enabled and no PIN requirement. These connections use unencrypted HTTP. Only use them on a trusted network.</p>
+        </details>
+        <p class="note">Telly doesn’t support Roku OS, Fire TV, VIDAA or Titan OS.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pair">
+      <div>
+        <h2>How to pair</h2>
+        <p>Want to try the controls first? Tap the information button in Telly, then <strong>Try without a TV</strong>. Tap the Demo TV bar to exit.</p>
+      </div>
+      <ol>
+        <li>Turn on your TV and connect your iPhone to the same home Wi-Fi network.</li>
+        <li>Tap <strong>Connect your TV → Find nearby TVs</strong>. Allow Local Network access when prompted.</li>
+        <li>Choose your TV and follow the prompts. Some TVs need the original remote to approve the connection. Tap the TV bar to switch between saved TVs later.</li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="help">
+      <div>
+        <h2>Get support</h2>
+        <p><a href="https://github.com/neelbaronia/Telly/issues">Browse GitHub Issues</a> or sign in to GitHub to <a href="https://github.com/neelbaronia/Telly/issues/new">open a support issue</a>.</p>
+        <p class="note">Include the TV model, software version and step that failed. Issues are public. Leave out PINs, credentials, addresses and serial numbers.</p>
+      </div>
+      <div>
+        <details>
+          <summary>I can’t find my TV</summary>
+          <p>Check Settings → Privacy &amp; Security → Local Network on your iPhone. Guest Wi-Fi may isolate devices. You can also select the system manually and enter the local IP address from your TV’s network settings.</p>
+          <p>If your Apple TV won’t reconnect after restarting, run <strong>Find nearby TVs</strong> again to refresh its port.</p>
+        </details>
+        <details>
+          <summary>How do I use the touchpad?</summary>
+          <p>Swipe in any direction to move one step. Tap the middle to select. Tap an arrow for a single move or hold it to keep going. Tap <strong>More</strong> for the keypad on supported TVs.</p>
+        </details>
+        <details>
+          <summary>Why don’t some buttons work?</summary>
+          <p>Available controls depend on your TV, receiver and active app. Telly splits the yellow button into Play and Pause on TVs that need separate commands. A TV that disconnects from the network in standby may require the physical power button to wake up.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Telly is independent of the manufacturers named here.</span>
+      <a href="https://apps.apple.com/app/id6849915763">App Store</a>
+      <a href="https://github.com/neelbaronia/Telly#install">Build from source</a>
+      <a href="privacy.html">Privacy policy</a>
+    </div>
+  </footer>
 </body>
 </html>
